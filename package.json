@@ -1,0 +1,10 @@
+{
+  "name": "codeblue-rush-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "description": "CodeBlue Rush gameplay programming portfolio",
+  "scripts": {
+    "dev": "node tools/serve.mjs",
+    "check": "node --check script.js"
+  }
+}
