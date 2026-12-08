@@ -6,6 +6,8 @@
 
 `index.html`을 브라우저에서 바로 열 수 있습니다. 설치·빌드·외부 라이브러리가 필요하지 않습니다.
 
+페이지 디자인은 `index.html`에 포함되어 있어 별도 CSS 요청이 실패하거나 이전 CSS가 캐시에 남아 있어도 적용됩니다. 스타일 수정은 `styles.css`에서 하고 `npm run build`로 HTML에 반영한 뒤 두 파일을 함께 배포합니다. `npm run check`는 HTML에 포함된 CSS와 원본이 일치하는지도 확인합니다. GitHub Pages의 `main / (root)` 배포에서는 이미 반영된 `index.html`을 그대로 사용합니다.
+
 로컬 서버가 필요하면 Node.js에서 `npm run dev`를 실행합니다. 주소는 `http://127.0.0.1:4173`이며 Ctrl+C로 종료합니다. PORT 환경변수로 포트를 변경할 수 있습니다.
 
 ## 구성

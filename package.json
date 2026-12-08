@@ -4,7 +4,8 @@
   "private": true,
   "description": "CodeBlue Rush gameplay programming portfolio",
   "scripts": {
+    "build": "node tools/sync-styles.mjs",
     "dev": "node tools/serve.mjs",
-    "check": "node --check script.js"
+    "check": "node --check script.js && node tools/sync-styles.mjs --check"
   }
 }
