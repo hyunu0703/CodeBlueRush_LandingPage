@@ -1,0 +1,815 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>CodeBlue Rush</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="41ca8c34-96d6-818c-8d0e-dd8968edc65e" class="page sans" data-notion-page-icon="https://app.notion.com/image/attachment%3Ac4215f24-9108-4a54-acaf-a02ea7aba494%3ACodeBlueRush-Icon.png?table=block&amp;id=423a8c34-96d6-8146-9762-e85af9678dee&amp;spaceId=d516ad56-ca97-484f-bd59-0a025aeaf0e5&amp;width=2000&amp;userId=&amp;cache=v2&amp;imgBuildSrc=requestProxiedImageUrl"><header><img class="page-cover-image" src="https://app.notion.com/image/attachment%3Ae104f2fc-03dd-41e9-935a-d2a81bf67351%3ACodeBlueRush-Cover.png?table=block&amp;id=423a8c34-96d6-817f-a628-da84290b2abd&amp;spaceId=d516ad56-ca97-484f-bd59-0a025aeaf0e5&amp;width=2000&amp;userId=&amp;cache=v2&amp;imgBuildSrc=requestProxiedImageUrl" style="object-position:center 50%"/><div class="page-header-icon page-header-icon-with-cover"><img class="icon" src="https://app.notion.com/image/attachment%3Ac4215f24-9108-4a54-acaf-a02ea7aba494%3ACodeBlueRush-Icon.png?table=block&amp;id=423a8c34-96d6-8146-9762-e85af9678dee&amp;spaceId=d516ad56-ca97-484f-bd59-0a025aeaf0e5&amp;width=2000&amp;userId=&amp;cache=v2&amp;imgBuildSrc=requestProxiedImageUrl"/></div><h1 class="page-title" dir="auto">CodeBlue Rush</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="429a8c34-96d6-812d-9b21-d7ad9ae13fb7" class="block-color-gray" data-notion-highlight="gray" dir="auto">2D 탑다운 드라이빙 · WebGL 데모 · 싱글플레이</p><h1 id="423a8c34-96d6-813e-a3a6-d222cd47df14" class="block-color-red" data-notion-highlight="red" dir="auto">늦지 않게, 다치지 않게.</h1><p id="429a8c34-96d6-8197-8425-fae1439ee8cd" class="" dir="auto">환자 HP를 지키며 병원으로 달리는 구급차 드라이빙 게임입니다.</p><p id="429a8c34-96d6-8193-8009-e837e7791dd5" class="" dir="auto"><strong><a href="https://hyunu0703.github.io/CodeBlue_Rush/">▶ 브라우저에서 데모 플레이</a></strong></p><hr id="429a8c34-96d6-8187-9d5b-d9b4924eaaf2" dir="auto"/><h2 id="429a8c34-96d6-81fd-99fe-df81322322f7" class="" dir="auto">환자를 태우고, 병원까지</h2><div id="423a8c34-96d6-81fe-8a18-d307443c9e72" class="column-list" data-notion-column-list="" dir="auto"><div id="423a8c34-96d6-8195-9f38-dc4d96dd3e82" style="width:68%" class="column" data-notion-column-ratio="0.68" dir="auto"><p id="429a8c34-96d6-8168-8029-c6f824431763" class="" dir="auto">출동 요청을 받아 환자가 있는 곳으로 이동합니다.</p><p id="429a8c34-96d6-8106-b1dc-d937a3ec2dad" class="" dir="auto">신호와 앞차를 살피며 환자를 병원까지 후송합니다.</p><p id="429a8c34-96d6-8191-a514-ff0dad8b0bed" class="" dir="auto">남은 환자 HP와 사고 기록이 실적에 반영됩니다.</p><p id="429a8c34-96d6-8166-844d-f0d07819a0b1" class="" dir="auto"><strong>긴박한 출동 · 신중한 판단 · 무사 후송</strong></p></div><div id="423a8c34-96d6-811c-adcb-d3a25526a02d" style="width:32%" class="column" data-notion-column-ratio="0.32" dir="auto"><figure id="423a8c34-96d6-8108-b1b8-f7e67f5df53d" class="image" data-notion-image="CodeBlueRush-Character.png" dir="ltr"><a href="CodeBlueRush-Character.png"><img src="CodeBlueRush-Character.png"/></a><figcaption>플레이어가 모는 119 구급차 · AI 콘셉트 이미지</figcaption></figure></div></div><hr id="41ca8c34-96d6-8156-8cbe-fb10b39b7921" dir="auto"/><h2 id="41ca8c34-96d6-81a5-bc61-cbcb7342e1ba" class="" dir="auto">속도와 안전 사이에서 판단합니다</h2><div id="423a8c34-96d6-812a-88cb-cff07fa11cae" class="column-list" data-notion-column-list="" dir="auto"><div id="423a8c34-96d6-819e-9d95-d6fd665a14f4" style="width:34%" class="column" data-notion-column-ratio="0.34" dir="auto"><p id="429a8c34-96d6-8186-91b7-ec344d538c07" class="block-color-gray" data-notion-highlight="gray" dir="auto">01 · 시간</p><h3 id="423a8c34-96d6-8183-8f8d-f7e7390a9184" class="" dir="auto">시간과 경쟁합니다</h3><p id="423a8c34-96d6-8112-b77d-ea8e97aed73d" class="" dir="auto">출동할 때부터 환자 HP가 줄어듭니다. 빠르게 도착할 경로를 판단해야 합니다.</p></div><div id="423a8c34-96d6-812a-88f3-c1314ff47beb" style="width:33%" class="column" data-notion-column-ratio="0.33" dir="auto"><p id="429a8c34-96d6-814a-bffa-dc76ff6cfb38" class="block-color-gray" data-notion-highlight="gray" dir="auto">02 · 판단</p><h3 id="423a8c34-96d6-81ed-a2ec-cd19c8d89741" class="" dir="auto">교통을 판단합니다</h3><p id="423a8c34-96d6-81d7-9b5a-c4bb308b30d6" class="" dir="auto">신호와 앞차를 살피며 가속할지, 멈출지 결정합니다.</p></div><div id="423a8c34-96d6-81e7-87a7-f4ad0b2fbba3" style="width:33%" class="column" data-notion-column-ratio="0.33" dir="auto"><p id="429a8c34-96d6-8135-bf55-fedaf362fddb" class="block-color-gray" data-notion-highlight="gray" dir="auto">03 · 충돌</p><h3 id="423a8c34-96d6-81ff-b234-d728fb425909" class="" dir="auto">환자 HP를 지킵니다</h3><p id="423a8c34-96d6-816f-ab74-e31fa176c076" class="" dir="auto">환자 탑승 후 차량 충돌은 추가 피해를 줍니다. 남은 HP가 실적에 반영됩니다.</p></div></div><figure id="423a8c34-96d6-81fd-9cc9-ee9d5f2f3eb1" class="image" data-notion-image="CodeBlueRush-WebGL-Gameplay.svg" dir="ltr"><a href="CodeBlueRush-WebGL-Gameplay.svg"><img src="CodeBlueRush-WebGL-Gameplay.svg"/></a><figcaption>실제 WebGL 데모 · 환자 픽업 장소로 이동 중</figcaption></figure><hr id="429a8c34-96d6-8195-8231-f0e11a33c4b4" dir="auto"/><h2 id="429a8c34-96d6-8173-81e1-e047443c3115" class="" dir="auto">한 판의 흐름</h2><div id="423a8c34-96d6-815b-8210-cd57db86a25e" class="column-list" data-notion-column-list="" dir="auto"><div id="423a8c34-96d6-8197-b6b4-e499ac22f47f" style="width:34%" class="column" data-notion-column-ratio="0.34" dir="auto"><aside class="block-color-gray_background callout" data-notion-callout="" data-notion-callout-icon="🚑" data-notion-callout-background="gray_background" style="white-space:pre-wrap;display:flex" id="429a8c34-96d6-81f9-b1f7-e26a5589077b" dir="ltr"><div style="font-size:1.5em"><span class="icon" data-emoji="🚑"></span></div><div style="width:100%"><p id="429a8c34-96d6-81ea-9ee6-f76089ddc74e" class="" dir="auto"><strong>01 · 출동한다</strong></p><p id="429a8c34-96d6-8164-8478-f379c0f12f05" class="" dir="auto">환자가 기다리는 현장으로 달립니다.</p></div></aside></div><div id="423a8c34-96d6-8102-a934-e319556d32d1" style="width:33%" class="column" data-notion-column-ratio="0.33" dir="auto"><aside class="block-color-gray_background callout" data-notion-callout="" data-notion-callout-icon="🚦" data-notion-callout-background="gray_background" style="white-space:pre-wrap;display:flex" id="429a8c34-96d6-81ba-bcdb-cb4be3938fbc" dir="ltr"><div style="font-size:1.5em"><span class="icon" data-emoji="🚦"></span></div><div style="width:100%"><p id="429a8c34-96d6-8128-aafb-c146f8f170e7" class="" dir="auto"><strong>02 · 판단한다</strong></p><p id="429a8c34-96d6-8166-8c8f-fb03185af2ca" class="" dir="auto">신호와 앞차를 보고 속도를 고릅니다.</p></div></aside></div><div id="429a8c34-96d6-81af-a729-f8c49f593bcb" style="width:33%" class="column" data-notion-column-ratio="0.33" dir="auto"><aside class="block-color-gray_background callout" data-notion-callout="" data-notion-callout-icon="🏥" data-notion-callout-background="gray_background" style="white-space:pre-wrap;display:flex" id="429a8c34-96d6-8130-9cc7-d0a52afbae90" dir="ltr"><div style="font-size:1.5em"><span class="icon" data-emoji="🏥"></span></div><div style="width:100%"><p id="429a8c34-96d6-8190-a3ff-e74d83c90d97" class="" dir="auto"><strong>03 · 인계한다</strong></p><p id="429a8c34-96d6-81e2-bc5c-c74c381520db" class="" dir="auto">환자를 병원에 인계합니다.</p></div></aside></div></div><p id="429a8c34-96d6-8197-90bd-cdb062bb49b9" class="block-color-gray" data-notion-highlight="gray" dir="auto">미션 진행 구조를 요약했습니다. 데모의 전 과정 검증 범위는 아래 개발 포트폴리오에 기록했습니다.</p><hr id="423a8c34-96d6-8123-8e61-e6a930e53145" dir="auto"/><h2 id="423a8c34-96d6-81e6-9975-f708fcdc0b69" class="" dir="auto">로드맵</h2><table id="429a8c34-96d6-81c2-94c1-eea37dad57f4" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="429a8c34-96d6-8159-8a1f-d08e3295949e" dir="ltr"><th id="_cqq" class="block-color-gray_background simple-table-header">단계</th><th id="{a`y" class="block-color-gray_background simple-table-header">결과물</th><th id="D:Mw" class="block-color-gray_background simple-table-header">확인 기준</th><th id="J][m" class="block-color-gray_background simple-table-header">공개 상태</th></tr></thead><tbody><tr id="429a8c34-96d6-81f4-ab45-c8d933066623" dir="ltr"><td id="_cqq" class=""><strong>지금</strong></td><td id="{a`y" class="">WebGL 데모</td><td id="D:Mw" class="">기존 기록: 출동·이동 확인. 병원 인계는 추가 확인 필요</td><td id="J][m" class="">브라우저 데모 공개</td></tr><tr id="429a8c34-96d6-810c-a485-f02ad109826b" dir="ltr"><td id="_cqq" class=""><strong>다음</strong></td><td id="{a`y" class="">미정</td><td id="D:Mw" class="">미정</td><td id="J][m" class="">다음 개발 계획 미정</td></tr><tr id="429a8c34-96d6-81de-9360-c5883d992416" dir="ltr"><td id="_cqq" class=""><strong>출시</strong></td><td id="{a`y" class="">미정</td><td id="D:Mw" class="">미정</td><td id="J][m" class="">정식 출시 일정 미정</td></tr><tr id="429a8c34-96d6-8180-8d52-e81fdbba62d9" dir="ltr"><td id="_cqq" class=""><strong>이후</strong></td><td id="{a`y" class="">미정</td><td id="D:Mw" class="">미정</td><td id="J][m" class="">출시 이후 계획 미정</td></tr></tbody></table><blockquote id="423a8c34-96d6-80cd-bc37-dc7440fa552f" class="" dir="auto">속도와 안전 사이에서 판단하는 순간을 만듭니다.<p id="423a8c34-96d6-8114-8af9-c17e84db45f8" class="block-color-gray" data-notion-highlight="gray" dir="auto">이현우 · 게임플레이 프로그래밍</p></blockquote><hr id="429a8c34-96d6-8131-a675-c034ec968848" dir="auto"/><h2 id="423a8c34-96d6-8011-a101-df3c2320e4d6" class="" dir="auto">자주 묻는 질문</h2><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0"><h3 id="423a8c34-96d6-80d5-b7c5-c54f9d1ac24f" style="display:inline-block">어디에서 플레이할 수 있나요?</h3></summary><div class="indented"><p id="423a8c34-96d6-81c7-9cb1-e583d7bf6004" class="" dir="auto">브라우저에서 WebGL 데모를 실행할 수 있습니다. 다른 플랫폼의 지원 여부는 미정입니다.</p></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0"><h3 id="429a8c34-96d6-81ee-ad40-e0d6faa2b7b3" style="display:inline-block">어떻게 조작하나요?</h3></summary><div class="indented"><p id="429a8c34-96d6-81c2-9474-d74cbd7939e7" class="" dir="auto">키보드는 <strong>W</strong> 가속, <strong>A/D</strong> 조향, <strong>Space</strong> 제동, <strong>E</strong> 전진·후진 전환을 사용합니다. 화면에서는 핸들 드래그, 페달 길게 누르기, D/R 선택으로 조작합니다.</p></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0"><h3 id="423a8c34-96d6-812c-8d86-d200ad1819e4" style="display:inline-block">한 판은 얼마나 걸리나요?</h3></summary><div class="indented"><p id="429a8c34-96d6-81b8-867c-e1c8d7184ac8" class="" dir="auto">출동 요청 수락부터 병원 인계와 실적 확인까지가 한 판입니다. 소요 시간은 주행 경로와 운전에 따라 달라집니다.</p></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0"><h3 id="429a8c34-96d6-8139-abcf-ef7ee7d7c0c1" style="display:inline-block">멀티플레이를 지원하나요?</h3></summary><div class="indented"><p id="429a8c34-96d6-81cd-9b8d-d0993788a3b7" class="" dir="auto">현재 웹 데모는 싱글플레이입니다.</p></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0"><h3 id="429a8c34-96d6-81ce-9fed-d9ac0fd09e88" style="display:inline-block">정식 출시일과 가격은 어떻게 되나요?</h3></summary><div class="indented"><p id="429a8c34-96d6-81ca-b5ee-f812cfeb708a" class="" dir="auto">정식 출시 일정과 가격은 미정입니다.</p></div></details><hr id="423a8c34-96d6-8115-bc33-fc8cecfae655" dir="auto"/><p id="429a8c34-96d6-8139-abb9-c3046e0e3846" class="block-color-gray" data-notion-highlight="gray" dir="auto">제작 과정이 궁금하다면 아래 기록을 펼쳐 보세요.</p><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0"><h2 id="423a8c34-96d6-81fd-a4f9-dcca350723f8" style="display:inline-block">개발 포트폴리오 · 구현과 검증</h2></summary><div class="indented"><p id="429a8c34-96d6-81cd-b7a7-ccba58077b43" class="" dir="auto"><strong>이현우 · Unity 게임플레이 프로그래밍</strong></p><p id="429a8c34-96d6-8143-bf5d-e16a2bd59ae9" class="" dir="auto"><a href="https://github.com/hyunu0703">제작자 GitHub</a> · <a href="https://github.com/hyunu0703/CodeBlue_Rush">프로젝트 소스</a></p><p id="429a8c34-96d6-81b4-b44b-f79b9abe0afb" class="" dir="auto"><strong>개발 환경 · 기존 기록</strong> · Unity 6.3 (6000.3.23f1) · C#. Rigidbody2D로 주행과 충돌을 처리하고, 키보드·화면 조작에 Unity Input System을 사용합니다.</p><h3 id="423a8c34-96d6-8197-bab5-e92bf4807341" class="" dir="auto">시간과 충돌을 환자 상태에 연결</h3><p id="423a8c34-96d6-8152-b087-de6cb54ee002" class="" dir="auto"><strong>설계 문제</strong>　속도와 안전이 모두 후송 결과에 영향을 주려면, 시간 경과와 충돌을 같은 결과로 연결해야 했습니다.</p><p id="423a8c34-96d6-81f4-a18d-c97ebfb834a0" class="" dir="auto"><strong>구현</strong>　<code>MissionController</code>에서 현장 이동·구출·후송·인계 단계를 제어하고, 단계에 따라 운전과 피해 적용을 전환했습니다. <code>PatientHealth</code>는 출동부터 시간에 따른 HP 감소를 적용하고, 탑승 후에는 접촉면에 수직인 상대 속도로 차량 충돌 피해를 계산합니다. 이 방식은 차량을 스치며 지나가는 경우와 정면으로 부딪히는 경우를 구분합니다.</p><p id="423a8c34-96d6-816a-8bd7-f6c5a1c9e06f" class="" dir="auto"><a href="https://github.com/hyunu0703/CodeBlue_Rush/blob/cd197b4c30ba7becb99fcd0c08cddd97ce809f00/Assets/Scripts/Missions/MissionController.cs#L175">미션 단계 제어</a>　·　<a href="https://github.com/hyunu0703/CodeBlue_Rush/blob/cd197b4c30ba7becb99fcd0c08cddd97ce809f00/Assets/Scripts/Missions/PatientHealth.cs#L39">환자 HP와 접촉 방향 충격</a></p><h3 id="423a8c34-96d6-8182-bb07-f4bb1a34de92" class="" dir="auto">신호, 앞차, 횡단보도를 함께 판단하는 교통 AI</h3><p id="423a8c34-96d6-8184-a599-f339dca75b26" class="" dir="auto"><strong>설계 문제</strong>　신호가 초록색이어도 교차로에 다른 차량이 남아 있거나 출구가 막혔다면 진입할 수 없어야 했습니다.</p><p id="423a8c34-96d6-8185-9bbd-e00e482f75b7" class="" dir="auto"><strong>구현</strong>　도로에서 차로 연결을 그래프로 구성하고, 차량이 교차로에 진입할 때 신호·이동 경로 예약·출구 공간을 각각 검사하도록 했습니다. 횡단 중인 시민은 횡단보도 점유 정보를 교통 시스템에 전달합니다. 같은 교차로에서도 차량의 접근 방향과 주변 상황에 따라 진행과 대기가 달라집니다.</p><p id="423a8c34-96d6-81e5-bba1-dc93e354d7c2" class="" dir="auto"><a href="https://github.com/hyunu0703/CodeBlue_Rush/blob/cd197b4c30ba7becb99fcd0c08cddd97ce809f00/Assets/Scripts/Traffic/RoadLaneNetwork.cs">차로 그래프</a>　·　<a href="https://github.com/hyunu0703/CodeBlue_Rush/blob/cd197b4c30ba7becb99fcd0c08cddd97ce809f00/Assets/Scripts/Traffic/RoadTrafficSimulation.cs#L169">교통 판단</a>　·　<a href="https://github.com/hyunu0703/CodeBlue_Rush/blob/cd197b4c30ba7becb99fcd0c08cddd97ce809f00/Assets/Scripts/Traffic/RoadCitizenSimulation.cs">시민 횡단</a></p><h3 id="423a8c34-96d6-81a8-970c-e8b756c6de06" class="" dir="auto">시드로 출동 경로를 재현하고 후송 구간을 확장</h3><p id="423a8c34-96d6-8166-8568-db7eec21e451" class="" dir="auto"><strong>설계 문제</strong>　출동마다 경로를 바꾸면서도 연결이 끊기거나 도로가 겹친 사례를 다시 재현할 수 있어야 했습니다.</p><p id="423a8c34-96d6-81e4-aea5-c9b36c9944cd" class="" dir="auto"><strong>구현</strong>　시드로 도로 프리팹과 이동 방향을 결정하고, 차로 연결과 구역 겹침을 검사합니다. 픽업이 끝나면 기존 경로에 병원 후송 구간을 연결합니다. 도로 오브젝트를 풀에 보관해 다음 구역 구성에 재사용합니다.</p><p id="423a8c34-96d6-8124-819d-cd472df551cd" class="" dir="auto"><a href="https://github.com/hyunu0703/CodeBlue_Rush/blob/cd197b4c30ba7becb99fcd0c08cddd97ce809f00/Assets/Scripts/Missions/MissionSeedRules.cs#L45">시드와 경로 규칙</a>　·　<a href="https://github.com/hyunu0703/CodeBlue_Rush/blob/cd197b4c30ba7becb99fcd0c08cddd97ce809f00/Assets/Scripts/Missions/MissionMapGenerator.cs#L537">맵 생성 및 차로 연결 검사</a></p><h3 id="423a8c34-96d6-8172-98b8-c1c8726e48e9" class="" dir="auto">추가 구현</h3><ul id="423a8c34-96d6-8100-a8a5-f1e3b17e4fed" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>주행 입력과 물리 분리</strong>　키보드와 화면 조작을 같은 가속·제동·조향 값으로 모읍니다. 차량은 <code>FixedUpdate</code>에서 힘을 적용하고, 브라우저 포커스가 바뀌면 남아 있는 입력을 초기화합니다. <a href="https://github.com/hyunu0703/CodeBlue_Rush/blob/cd197b4c30ba7becb99fcd0c08cddd97ce809f00/Assets/Scripts/Driving/AmbulanceDriveInput.cs">입력 처리</a> · <a href="https://github.com/hyunu0703/CodeBlue_Rush/blob/cd197b4c30ba7becb99fcd0c08cddd97ce809f00/Assets/Scripts/Driving/AmbulanceDriveController.cs">차량 물리</a></li></ul><ul id="423a8c34-96d6-816a-8805-e53d71544bf5" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>실적 계산과 진행 저장</strong>　인계 시 HP와 차량·시민 충돌 기록으로 점수를 계산합니다. WebGL에서는 브라우저에 진행 데이터를 저장하며, 저장이 성공한 뒤 다음 일차로 이동합니다. 저장에 실패하면 같은 결과에서 다시 시도할 수 있습니다. <a href="https://github.com/hyunu0703/CodeBlue_Rush/blob/cd197b4c30ba7becb99fcd0c08cddd97ce809f00/Assets/Scripts/Missions/PerformanceRules.cs">실적 규칙</a> · <a href="https://github.com/hyunu0703/CodeBlue_Rush/blob/cd197b4c30ba7becb99fcd0c08cddd97ce809f00/Assets/Scripts/Missions/ProgressStore.cs">진행 저장</a></li></ul><h3 id="423a8c34-96d6-8161-b2d5-dcef191b7742" class="" dir="auto">검증 및 데모 범위</h3><ul id="423a8c34-96d6-81cc-b6fd-e958150321f3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>브라우저 데모</strong>　GitHub Pages에서 시작, 미션 수락, 출동, 가속 후 차량 이동을 확인했습니다. 병원 인계까지의 전 과정은 별도 확인이 필요합니다.</li></ul><ul id="423a8c34-96d6-8170-8b0d-f7c51c311495" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>저장소 테스트 코드</strong>　교차로 신호 충돌, 차량 접촉 후 조작 복구, 미션 결과 계산을 검사하는 Unity Editor 테스트가 있습니다. <a href="https://github.com/hyunu0703/CodeBlue_Rush/blob/cd197b4c30ba7becb99fcd0c08cddd97ce809f00/Assets/Scripts/Editor/TrafficSignalTests.cs">신호</a> · <a href="https://github.com/hyunu0703/CodeBlue_Rush/blob/cd197b4c30ba7becb99fcd0c08cddd97ce809f00/Assets/Scripts/Editor/VehicleImpactTests.cs">차량 충돌</a> · <a href="https://github.com/hyunu0703/CodeBlue_Rush/blob/cd197b4c30ba7becb99fcd0c08cddd97ce809f00/Assets/Scripts/Editor/MissionResultTests.cs">미션 결과</a></li></ul><ul id="423a8c34-96d6-81de-95a4-cf9c65c17c52" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>소스 기준</strong>　기술 설명은 GitHub <code>main</code>의 <a href="https://github.com/hyunu0703/CodeBlue_Rush/commit/cd197b4c30ba7becb99fcd0c08cddd97ce809f00">검토 커밋 </a><code><a href="https://github.com/hyunu0703/CodeBlue_Rush/commit/cd197b4c30ba7becb99fcd0c08cddd97ce809f00">cd197b4</a></code>을 기준으로 합니다. 이 커밋에 추가된 Firebase 게스트 로그인·최고 기록 연동은 데모 검증 범위 밖입니다.</li></ul></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0"><h2 id="423a8c34-96d6-801d-8a07-c40afaddef0f" style="display:inline-block">브랜드 기획노트</h2></summary><div class="indented"><table id="423a8c34-96d6-81fe-974f-c0702031a8e9" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="423a8c34-96d6-818e-a8c6-dc3963b533f0" dir="ltr"><th id="KayK" class="simple-table-header-color simple-table-header">항목</th><th id="MO[G" class="simple-table-header-color simple-table-header">CodeBlue Rush</th></tr></thead><tbody><tr id="423a8c34-96d6-817e-8425-c885f95d83bb" dir="ltr"><td id="KayK" class="">게임 정의</td><td id="MO[G" class="">환자의 상태를 지키며 병원까지 달리는 2D 탑다운 구급차 드라이빙 게임</td></tr><tr id="429a8c34-96d6-81ee-8974-f20acd5b54a2" dir="ltr"><td id="KayK" class="">핵심 키워드</td><td id="MO[G" class="">긴박한 출동 · 신중한 판단 · 무사 후송</td></tr><tr id="423a8c34-96d6-813c-b43c-c149bc3d2770" dir="ltr"><td id="KayK" class="">대표 장면</td><td id="MO[G" class="">출동 요청을 받는 순간, 교차로에서 속도를 고르는 순간, 환자를 병원에 인계하는 순간</td></tr><tr id="423a8c34-96d6-81bb-be8c-f4d845546941" dir="ltr"><td id="KayK" class="">독자와 행동</td><td id="MO[G" class="">처음 보는 플레이어나 채용 담당자가 게임을 파악한 뒤 웹 데모를 실행한다.</td></tr><tr id="423a8c34-96d6-810f-9680-fae108283492" dir="ltr"><td id="KayK" class="">톤과 무드</td><td id="MO[G" class="">짧고 담담하게 말한다. 플레이에서는 도시의 차분함 속에 환자 상태가 주는 긴장을 담는다.</td></tr><tr id="423a8c34-96d6-8195-9f8c-ead18dbad8ba" dir="ltr"><td id="KayK" class="">시각적 방향</td><td id="MO[G" class="">짙은 남색 도로, 흰 구급차, 경광등에만 쓰는 붉은색. 위에서 내려다본 직선 도로와 둥근 차량 실루엣.</td></tr><tr id="423a8c34-96d6-816b-bfb2-e199e3eaef01" dir="ltr"><td id="KayK" class="">대표 문구</td><td id="MO[G" class="">늦지 않게, 다치지 않게.</td></tr><tr id="429a8c34-96d6-8192-b003-f6121ea85703" dir="ltr"><td id="KayK" class="">페이지 배치</td><td id="MO[G" class="">첫 화면 → 한눈에 소개 → 핵심 특징과 실제 화면 → 한 판의 흐름 → 로드맵과 개발자 한마디 → FAQ → 데모 실행 상자. 제작 기록은 FAQ 뒤에 접어서 보존</td></tr></tbody></table><details id="429a8c34-96d6-811e-b016-c023fa80a4c3" open="" class="toggle" dir="auto"><summary>스토리보드 · 7칸의 읽기 흐름</summary><div class="indented"><p id="429a8c34-96d6-815c-9831-f169377d04eb" class="" dir="auto"><strong>목적</strong> · 처음 보는 방문자가 게임의 목표와 판단의 재미를 이해하고 브라우저 데모를 실행한다.</p><table id="429a8c34-96d6-810c-bd4c-db490b435a05" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="429a8c34-96d6-81a0-b509-c6870727583d" dir="ltr"><th id="w&gt;Z~" class="simple-table-header-color simple-table-header">칸</th><th id="Sdd{" class="simple-table-header-color simple-table-header">방문자의 질문</th><th id="Y`iI" class="simple-table-header-color simple-table-header">보여 줄 것</th><th id="TWOz" class="simple-table-header-color simple-table-header">문구 한 줄</th><th id="=APm" class="simple-table-header-color simple-table-header">이미지</th></tr></thead><tbody><tr id="429a8c34-96d6-818a-868d-d578617c9915" dir="ltr"><td id="w&gt;Z~" class="">1 · 첫 화면</td><td id="Sdd{" class="">이게 무슨 게임이지?</td><td id="Y`iI" class="">커버, 제목, 대표 문구, 정의, 데모 링크</td><td id="TWOz" class="">늦지 않게, 다치지 않게.</td><td id="=APm" class="">기존 커버</td></tr><tr id="429a8c34-96d6-81a6-8ed8-e44d686808e7" dir="ltr"><td id="w&gt;Z~" class="">2 · 한눈에 소개</td><td id="Sdd{" class="">내가 무엇을 하지?</td><td id="Y`iI" class="">목표, 결과, 키워드 3개</td><td id="TWOz" class="">환자를 태우고, 병원까지</td><td id="=APm" class="">구급차 콘셉트</td></tr><tr id="429a8c34-96d6-815d-9ff2-d99f56da2128" dir="ltr"><td id="w&gt;Z~" class="">3 · 핵심 특징</td><td id="Sdd{" class="">왜 재미있지?</td><td id="Y`iI" class="">시간, 판단, 충돌</td><td id="TWOz" class="">속도와 안전 사이에서 판단합니다</td><td id="=APm" class="">실제 WebGL 화면</td></tr><tr id="429a8c34-96d6-819c-bd4b-f10796d23a26" dir="ltr"><td id="w&gt;Z~" class="">4 · 한 판의 흐름</td><td id="Sdd{" class="">어떤 순서로 진행되지?</td><td id="Y`iI" class="">시간순 세 장면</td><td id="TWOz" class="">출동한다 → 판단한다 → 인계한다</td><td id="=APm" class="">텍스트 카드 3개</td></tr><tr id="429a8c34-96d6-81fc-bf49-e4dba391fcbb" dir="ltr"><td id="w&gt;Z~" class="">5 · 로드맵</td><td id="Sdd{" class="">지금 어디까지 만들었지?</td><td id="Y`iI" class="">지금·다음·출시·이후, 개발자 한마디</td><td id="TWOz" class="">브라우저 데모 공개</td><td id="=APm" class="">없음</td></tr><tr id="429a8c34-96d6-8176-b8c8-f716ba1f6f5a" dir="ltr"><td id="w&gt;Z~" class="">6 · FAQ</td><td id="Sdd{" class="">플레이 전에 무엇을 알아야 하지?</td><td id="Y`iI" class="">플랫폼, 조작, 길이, 멀티, 출시·가격</td><td id="TWOz" class="">플레이 전에 확인할 질문 5개</td><td id="=APm" class="">없음</td></tr><tr id="429a8c34-96d6-819e-a00c-c628868b91ed" dir="ltr"><td id="w&gt;Z~" class="">7 · 행동 상자</td><td id="Sdd{" class="">이제 무엇을 하면 되지?</td><td id="Y`iI" class="">데모 실행 링크와 안내</td><td id="TWOz" class="">브라우저에서 데모 플레이</td><td id="=APm" class="">없음</td></tr></tbody></table><p id="429a8c34-96d6-8106-9d25-f2b3989d8915" class="" dir="auto"><strong>주요 본문에서 뺀 것 두 가지</strong></p><table id="429a8c34-96d6-8142-b7f6-e65a1c79dcc4" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="429a8c34-96d6-816f-9cf5-ddbf1b4e091a" dir="ltr"><th id="?`Q?" class="simple-table-header-color simple-table-header">제외 대상</th><th id="Tmi&gt;" class="simple-table-header-color simple-table-header">보존 위치</th><th id="XQeG" class="simple-table-header-color simple-table-header">이유</th></tr></thead><tbody><tr id="429a8c34-96d6-8115-a438-eeb77eb1d1c4" dir="ltr"><td id="?`Q?" class="">개발 도구 중심의 소개 카드</td><td id="Tmi&gt;" class="">개발 포트폴리오</td><td id="XQeG" class="">플레이 재미를 먼저 설명하고 기술은 관심 있는 독자가 펼쳐 본다.</td></tr><tr id="429a8c34-96d6-813d-925d-e88626119268" dir="ltr"><td id="?`Q?" class="">첫 화면의 GitHub·소스 링크</td><td id="Tmi&gt;" class="">개발 포트폴리오</td><td id="XQeG" class="">첫 화면의 주된 행동을 데모 실행 하나로 모은다.</td></tr></tbody></table><p id="429a8c34-96d6-8114-a21a-e8065acfe3a7" class="" dir="auto"><strong>추가 배치 판단</strong> · 실제 화면을 독립된 큰 블록으로 옮겼다. 병원 접근 콘셉트는 아래 시각 자료 보관 토글로 이동했다. FAQ 뒤에는 접힌 제작 기록을 두고, 마지막 블록은 데모 실행 상자로 마무리한다.</p></div></details><details id="429a8c34-96d6-81a9-a46d-c1db9b646b5a" open="" class="toggle" dir="auto"><summary>한 판의 사건 표 · 장면 선정 근거</summary><div class="indented"><p id="429a8c34-96d6-8110-8ac7-caf766b6726d" class="" dir="auto">긴장도는 측정값이 아닌 <strong>설계 제안</strong>이다. 개발자가 의도한 흐름에 맞게 확정할 항목이며, 실측 시간이 없어 진행 구간으로 표시했다.</p><table id="429a8c34-96d6-81ab-a35f-e39c0966f6c2" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="429a8c34-96d6-81ab-8588-cc3c18c01700" dir="ltr"><th id="[Me]" class="simple-table-header-color simple-table-header">시간·진행 구간</th><th id="tbv`" class="simple-table-header-color simple-table-header">사건</th><th id="oMFn" class="simple-table-header-color simple-table-header">긴장도 제안 (1~5)</th><th id="Ng&gt;w" class="simple-table-header-color simple-table-header">선정</th></tr></thead><tbody><tr id="429a8c34-96d6-8135-8fdf-e1dd7b6c864a" dir="ltr"><td id="[Me]" class="">시작</td><td id="tbv`" class="">출동 요청 수락</td><td id="oMFn" class="">2</td><td id="Ng&gt;w" class="">—</td></tr><tr id="429a8c34-96d6-81ed-98aa-e116dbe340bc" dir="ltr"><td id="[Me]" class="">현장 이동</td><td id="tbv`" class="">HP가 줄어드는 동안 픽업 지점으로 주행</td><td id="oMFn" class="">3</td><td id="Ng&gt;w" class="">장면 1 · 출동한다</td></tr><tr id="429a8c34-96d6-8110-8e6b-db1ad1ac1386" dir="ltr"><td id="[Me]" class="">픽업</td><td id="tbv`" class="">환자 탑승</td><td id="oMFn" class="">3</td><td id="Ng&gt;w" class="">—</td></tr><tr id="429a8c34-96d6-8164-a791-ed2f1a0107c8" dir="ltr"><td id="[Me]" class="">병원 후송</td><td id="tbv`" class="">신호와 앞차를 살피며 충돌을 피하고 주행</td><td id="oMFn" class="">5</td><td id="Ng&gt;w" class="">장면 2 · 판단한다</td></tr><tr id="429a8c34-96d6-8178-aad9-e02df3ad9cf0" dir="ltr"><td id="[Me]" class="">종료</td><td id="tbv`" class="">병원 인계와 실적 확인</td><td id="oMFn" class="">1</td><td id="Ng&gt;w" class="">장면 3 · 인계한다</td></tr></tbody></table><p id="429a8c34-96d6-8107-90f9-fb5481b6cc48" class="" dir="auto"><strong>선택 이유</strong> · 첫 긴장, 운전 판단, 후송 결과가 시간순으로 이어진다. 마지막 장면은 긴장이 풀리는 결과 장면으로 골랐다. 이를 최고 긴장 장면으로 단정하지 않는다.</p><p id="429a8c34-96d6-8191-96f9-d0008ef54583" class="" dir="auto"><strong>뺀 사건</strong> · 요청 수락과 환자 탑승은 전체 사건 표에 남기되, 공개 카드에서는 출동과 인계 사이의 핵심 판단을 우선했다.</p><p id="429a8c34-96d6-8111-80cf-c610dfc3df1b" class="" dir="auto"><strong>구현과 검증 구분</strong> · 기존 페이지의 미션 구조를 요약했다. 새 플레이 영상이나 병원 인계 캡처를 제작한 것은 아니며, 기존 데모 검증 기록의 범위를 확대하지 않았다.</p></div></details><details id="429a8c34-96d6-8160-9aa9-d0f58877cbb7" open="" class="toggle" dir="auto"><summary>로드맵 · 확정 사실과 미정 항목</summary><div class="indented"><p id="429a8c34-96d6-8155-9e40-c410e2adb841" class="" dir="auto"><strong>현재 근거</strong> · 기존 페이지에 WebGL 데모 주소와 시작·미션 수락·출동·이동 확인 기록이 있다. 병원 인계까지의 전 과정은 추가 확인 대상으로 남아 있다.</p><p id="429a8c34-96d6-8109-a6cf-ee67b278c14c" class="" dir="auto"><strong>미정 유지</strong> · 다음 개발 내용, 정식 출시일, 가격, 다른 플랫폼 지원, 출시 이후 계획은 확정 자료가 없어 미정으로 표시했다. 예시 게임의 일정과 플랫폼을 가져오지 않았다.</p><p id="429a8c34-96d6-812e-bb94-e5989de297da" class="" dir="auto"><strong>후속 제안 · 확정 계획 아님</strong> · 출동부터 병원 인계까지의 데모 검증과 실제 장면 확보를 추천한다. 개발자가 채택하기 전에는 공개 로드맵에 약속으로 쓰지 않는다.</p><p id="429a8c34-96d6-816f-93b2-e76576ead614" class="" dir="auto"><strong>개발자 한마디</strong> · 기존의 긴 설명에서 속도와 안전 사이의 판단이라는 핵심을 남겨 “속도와 안전 사이에서 판단하는 순간을 만듭니다.”로 정리했다.</p><blockquote id="429a8c34-96d6-8169-950f-c480d55759a5" class="" dir="auto">기존 문구 보존<p id="429a8c34-96d6-81fd-89f0-c7a8bdc4fa63" class="" dir="auto">환자를 태우면 평범한 교차로도 다르게 보입니다. 남은 HP와 앞차를 동시에 보며, 지금 속도를 내도 되는지 직접 판단하는 순간을 만들었습니다.</p></blockquote></div></details><details id="429a8c34-96d6-81f5-9f8b-e82e2b3042a3" open="" class="toggle" dir="auto"><summary>페이지와 기획노트 · 일치 점검</summary><div class="indented"><table id="429a8c34-96d6-81aa-8dce-e0d670020013" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="429a8c34-96d6-81ac-95ea-d1b7dec9a726" dir="ltr"><th id="{{Ef" class="simple-table-header-color simple-table-header">항목</th><th id="oSiA" class="simple-table-header-color simple-table-header">통일한 내용</th><th id="@A\S" class="simple-table-header-color simple-table-header">반영 위치</th></tr></thead><tbody><tr id="429a8c34-96d6-81b0-a80d-e6672d78ec7e" dir="ltr"><td id="{{Ef" class="">대표 문구</td><td id="oSiA" class="">늦지 않게, 다치지 않게.</td><td id="@A\S" class="">첫 화면, 브랜드 표</td></tr><tr id="429a8c34-96d6-8137-b360-fc14ec3a48e5" dir="ltr"><td id="{{Ef" class="">대표 키워드 3개</td><td id="oSiA" class="">긴박한 출동 · 신중한 판단 · 무사 후송</td><td id="@A\S" class="">소개, 브랜드 표, 키워드 표</td></tr><tr id="429a8c34-96d6-8161-a988-e56973cacd10" dir="ltr"><td id="{{Ef" class="">메인색·포인트색</td><td id="oSiA" class="">네이비와 레드</td><td id="@A\S" class="">기존 커버·아이콘 보존, 대표 문구 레드</td></tr><tr id="429a8c34-96d6-8173-886e-fb28f67e4bf6" dir="ltr"><td id="{{Ef" class="">말투</td><td id="oSiA" class="">짧고 담담한 합니다체</td><td id="@A\S" class="">소개·특징·FAQ</td></tr><tr id="429a8c34-96d6-81e5-ba6e-efc16d7342c0" dir="ltr"><td id="{{Ef" class="">주된 행동</td><td id="oSiA" class="">브라우저에서 데모 플레이</td><td id="@A\S" class="">상단과 마지막 상자의 동일 링크</td></tr></tbody></table><p id="429a8c34-96d6-8138-9e08-fb9c5ad27359" class="" dir="auto">Notion 본문은 기본 글자색과 배경색을 사용한다. HEX 팔레트는 이미지 기준이며, 본문에 사용자 지정 CSS를 적용한 것은 아니다.</p></div></details><details id="429a8c34-96d6-819a-85d0-cce65aa9be25" open="" class="toggle" dir="auto"><summary>7.8 랜딩페이지 점검표</summary><div class="indented"><table id="429a8c34-96d6-8158-8ab0-d261daac01ab" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="429a8c34-96d6-817c-b7c1-e749ee160830" dir="ltr"><th id="al]V" class="simple-table-header-color simple-table-header">이론</th><th id="hiHu" class="simple-table-header-color simple-table-header">확인 질문</th><th id="t~gW" class="simple-table-header-color simple-table-header">적용 내용과 확인 상태</th></tr></thead><tbody><tr id="429a8c34-96d6-813c-95ac-ca6cfc6b1b5b" dir="ltr"><td id="al]V" class="">목적</td><td id="hiHu" class="">하게 하려는 행동 하나는 무엇인가?</td><td id="t~gW" class="">데모 실행. 상단·하단 링크의 행동과 주소를 통일</td></tr><tr id="429a8c34-96d6-818e-a7fa-d752aadcf942" dir="ltr"><td id="al]V" class="">AIDA</td><td id="hiHu" class="">주의·흥미·욕구·행동 순서인가?</td><td id="t~gW" class="">첫 화면 → 소개·특징 → 흐름·로드맵·FAQ → 마지막 실행 상자</td></tr><tr id="429a8c34-96d6-8117-8081-ce4092fdf207" dir="ltr"><td id="al]V" class="">첫 화면</td><td id="hiHu" class="">5초 보고 무슨 게임인지 말할 수 있는가?</td><td id="t~gW" class="">정의·대표 문구·링크를 배치. 처음 보는 사람의 5초 테스트는 미실시</td></tr><tr id="429a8c34-96d6-810f-b5ef-f02c9cc05b41" dir="ltr"><td id="al]V" class="">훑어보기</td><td id="hiHu" class="">제목과 굵은 글자만으로 전달되는가?</td><td id="t~gW" class="">목표, 시간·교통·충돌, 세 장면을 제목에 반영</td></tr><tr id="429a8c34-96d6-81d4-a941-e9883d1d5f00" dir="ltr"><td id="al]V" class="">위계</td><td id="hiHu" class="">한 화면에 강조가 한두 곳인가?</td><td id="t~gW" class="">대표 문구를 크게, 본문은 기본색, 카드 배경은 회색으로 통일</td></tr><tr id="429a8c34-96d6-8191-b4f3-ec0766740210" dir="ltr"><td id="al]V" class="">선택지</td><td id="hiHu" class="">주된 행동이 분명한가?</td><td id="t~gW" class="">GitHub·소스는 접힌 포트폴리오로 이동</td></tr><tr id="429a8c34-96d6-81b9-973b-c389ccd6311a" dir="ltr"><td id="al]V" class="">신뢰</td><td id="hiHu" class="">없는 것을 있는 것처럼 쓴 곳이 없는가?</td><td id="t~gW" class="">실제 화면과 AI 콘셉트 구분, 미정 유지, 기존 검증 범위 보존</td></tr></tbody></table><ul id="429a8c34-96d6-81b0-a0dc-f084adbc2e48" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-off" disabled=""/> <span class="to-do-children-unchecked">처음 보는 사람에게 첫 화면을 5초간 보여 주고 게임 종류·기억나는 내용·가능한 행동을 묻기</span><div class="indented"></div></li></ul><ul id="429a8c34-96d6-81f8-8c13-dab249c0c658" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-off" disabled=""/> <span class="to-do-children-unchecked">휴대폰에서 소개 열과 장면 1→2→3의 읽기 순서 확인</span><div class="indented"></div></li></ul><ul id="429a8c34-96d6-81e6-a72f-da7514320758" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-off" disabled=""/> <span class="to-do-children-unchecked">배포된 데모에서 FAQ 조작법과 병원 인계까지의 흐름 확인</span><div class="indented"></div></li></ul><p id="429a8c34-96d6-8172-a515-d8aabb917b39" class="" dir="auto">위 항목은 사용자 테스트와 게임 실행 검증을 위한 후속 확인이며, 페이지 편집 완료만으로 체크하지 않는다.</p></div></details><details id="423a8c34-96d6-8137-a481-ccf04c1fab77" open="" class="toggle" dir="auto"><summary>대표 키워드</summary><div class="indented"><table id="423a8c34-96d6-8106-b8b6-f844b5c70ef5" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="423a8c34-96d6-81ba-8b97-e59d9316d3e8" dir="ltr"><th id="VKQ:" class="simple-table-header-color simple-table-header">관점</th><th id="yU&lt;&lt;" class="simple-table-header-color simple-table-header">단어 후보</th><th id="JZW]" class="simple-table-header-color simple-table-header">대표 키워드</th><th id="vBT`" class="simple-table-header-color simple-table-header">근거 장면</th></tr></thead><tbody><tr id="423a8c34-96d6-81cf-86e0-f8102599ba35" dir="ltr"><td id="VKQ:" class="">감정</td><td id="yU&lt;&lt;" class="">긴박함, 조급함, 간절함, 안도</td><td id="JZW]" class="">긴박한 출동</td><td id="vBT`" class="">환자 HP가 줄어드는 동안 픽업 지점으로 향한다.</td></tr><tr id="423a8c34-96d6-81a3-818a-c42bef971e24" dir="ltr"><td id="VKQ:" class="">행동</td><td id="yU&lt;&lt;" class="">가속, 제동, 회피, 판단</td><td id="JZW]" class="">신중한 판단</td><td id="vBT`" class="">교차로 신호와 앞차를 보고 멈추거나 통과한다.</td></tr><tr id="423a8c34-96d6-818a-bfa6-e2516af731bb" dir="ltr"><td id="VKQ:" class="">결과</td><td id="yU&lt;&lt;" class="">후송, 인계, 생존, 안심</td><td id="JZW]" class="">무사 후송</td><td id="vBT`" class="">남은 환자 HP가 병원 인계 결과에 반영된다.</td></tr></tbody></table></div></details><details id="423a8c34-96d6-8156-9a4e-f63b9fd350fa" open="" class="toggle" dir="auto"><summary>대표 문구 후보</summary><div class="indented"><table id="423a8c34-96d6-81ad-840c-c3a836f0127e" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="423a8c34-96d6-8170-952b-d2f2cfc20a42" dir="ltr"><th id="Thpv" class="simple-table-header-color simple-table-header">후보</th><th id="kTzB" class="simple-table-header-color simple-table-header">구조 · 말투</th><th id="^@Q?" class="simple-table-header-color simple-table-header">기억성</th><th id="YZON" class="simple-table-header-color simple-table-header">확장성</th><th id="[MB`" class="simple-table-header-color simple-table-header">진정성</th><th id="R&gt;CN" class="simple-table-header-color simple-table-header">발화감</th></tr></thead><tbody><tr id="423a8c34-96d6-8168-a256-f46801309e96" dir="ltr"><td id="Thpv" class="">늦지 않게, 다치지 않게.</td><td id="kTzB" class="">B · 전략형</td><td id="^@Q?" class="">반복 어미가 남음</td><td id="YZON" class="">표지·썸네일에 적합</td><td id="[MB`" class="">시간과 피해를 반영</td><td id="R&gt;CN" class="">두 호흡이 자연스러움</td></tr><tr id="423a8c34-96d6-8115-850b-ced1f7dc786a" dir="ltr"><td id="Thpv" class="">오늘도, 내일을 싣고.</td><td id="kTzB" class="">C · 감정형</td><td id="^@Q?" class="">‘내일을 싣다’가 남음</td><td id="YZON" class="">표지용으로 짧음</td><td id="[MB`" class="">후송을 비유로 표현</td><td id="R&gt;CN" class="">쉼표에서 잘 끊김</td></tr><tr id="423a8c34-96d6-81ea-89ae-e16e84690630" dir="ltr"><td id="Thpv" class="">제동으로 환자를 지켜라.</td><td id="kTzB" class="">A · 전략형</td><td id="^@Q?" class="">제동이 구체적</td><td id="YZON" class="">기술 소개에도 사용 가능</td><td id="[MB`" class="">조작 한 가지에 집중</td><td id="R&gt;CN" class="">단단한 명령형</td></tr><tr id="423a8c34-96d6-8174-900e-f1420a1b6594" dir="ltr"><td id="Thpv" class="">환자를 태워 병원까지.</td><td id="kTzB" class="">C · 미니멀형</td><td id="^@Q?" class="">목적지가 분명</td><td id="YZON" class="">보조 문장에 적합</td><td id="[MB`" class="">플레이 목표와 일치</td><td id="R&gt;CN" class="">편하게 읽힘</td></tr><tr id="423a8c34-96d6-8185-87cd-f4357a7968d8" dir="ltr"><td id="Thpv" class="">무사히, 병원까지.</td><td id="kTzB" class="">D · 미니멀형</td><td id="^@Q?" class="">짧지만 일반적</td><td id="YZON" class="">작은 배너에 적합</td><td id="[MB`" class="">안전한 인계를 반영</td><td id="R&gt;CN" class="">짧게 끝남</td></tr><tr id="423a8c34-96d6-8160-a655-f3b30cb36b61" dir="ltr"><td id="Thpv" class="">경광등을 켜고 출동.</td><td id="kTzB" class="">D · 전략형</td><td id="^@Q?" class="">경광등이 떠오름</td><td id="YZON" class="">포스터에 적합</td><td id="[MB`" class="">경광등 조작이 있다는 인상을 줄 수 있음</td><td id="R&gt;CN" class="">짧고 빠름</td></tr></tbody></table><p id="423a8c34-96d6-8149-8f6a-e408975551f7" class="" dir="auto"><strong>선정</strong> · “늦지 않게, 다치지 않게.” 두 구절이 시간에 따른 HP 감소와 후송 중 충돌 피해를 각각 담습니다. 장르와 목표는 바로 위 한 줄 정의에서 설명합니다.</p></div></details><details id="429a8c34-96d6-813b-98a0-f4891f561832" open="" class="toggle" dir="auto"><summary>시각 자료 보관 · 병원 접근 콘셉트</summary><div class="indented"><figure id="429a8c34-96d6-8148-843f-dbb09b80382e" class="image" data-notion-image="CodeBlueRush-Scene.png" dir="ltr"><a href="CodeBlueRush-Scene.png"><img src="CodeBlueRush-Scene.png"/></a><figcaption>교통 흐름을 살피며 병원에 접근하는 장면 · AI 콘셉트 이미지, 실제 플레이 화면 아님</figcaption></figure><p id="429a8c34-96d6-8168-baaa-ff4c4e44ca41" class="" dir="auto">기존 공개 본문의 큰 콘셉트 이미지를 이곳에 보존했다. 방문자에게는 실제 WebGL 화면을 먼저 보여 준다.</p></div></details><details id="423a8c34-96d6-8120-9a99-f55e3f401b8c" open="" class="toggle" dir="auto"><summary>시각 규칙</summary><div class="indented"><table id="423a8c34-96d6-81de-b2df-d1b4ee23c4de" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="423a8c34-96d6-8126-8d06-de284d4a4469" dir="ltr"><th id="q=CQ" class="simple-table-header-color simple-table-header">요소</th><th id="GMML" class="simple-table-header-color simple-table-header">규칙</th><th id="Z}\:" class="simple-table-header-color simple-table-header">근거</th></tr></thead><tbody><tr id="423a8c34-96d6-8190-8e57-ec3693426cca" dir="ltr"><td id="q=CQ" class="">메인색</td><td id="GMML" class="">딥 네이비 <code>#10243A</code></td><td id="Z}\:" class="">도시는 차분하게 두고 흰 구급차를 먼저 보이게 한다.</td></tr><tr id="423a8c34-96d6-816f-8deb-e5f73eba7404" dir="ltr"><td id="q=CQ" class="">보조색</td><td id="GMML" class="">아스팔트 슬레이트 <code>#34475A</code>, 미스트 블루 <code>#9FB4C5</code>, 웜 화이트 <code>#F3F1EA</code></td><td id="Z}\:" class="">도로, 건물·차선, 차량을 구분한다.</td></tr><tr id="423a8c34-96d6-8168-b042-c88554bd2ae5" dir="ltr"><td id="q=CQ" class="">포인트색</td><td id="GMML" class="">시그널 레드 <code>#E5484D</code></td><td id="Z}\:" class="">경광등과 대표 문구에 집중한다.</td></tr><tr id="423a8c34-96d6-8183-a6d7-e3e85b3801bd" dir="ltr"><td id="q=CQ" class="">글자</td><td id="GMML" class="">굵은 고딕 제목과 Notion 기본 본문. 커버에는 글자를 넣지 않는다.</td><td id="Z}\:" class="">제목과 문구를 페이지에서 또렷하게 읽을 수 있다.</td></tr><tr id="423a8c34-96d6-8183-be90-e2f778b663cc" dir="ltr"><td id="q=CQ" class="">형태</td><td id="GMML" class="">직선 도로·차선, 직사각형 건물과 둥근 차체 모서리</td><td id="Z}\:" class="">탑다운 시점과 조작 대상을 알아보기 쉽다.</td></tr><tr id="423a8c34-96d6-816b-92c5-f754bff1f404" dir="ltr"><td id="q=CQ" class="">이미지 톤</td><td id="GMML" class="">저채도 저녁빛과 선명한 차량 실루엣. 커버의 구급차는 세로 중앙에 배치한다.</td><td id="Z}\:" class="">긴박함을 남기면서 얇은 커버에서도 주인공이 보인다.</td></tr><tr id="423a8c34-96d6-8179-9b2d-f6877f8861bc" dir="ltr"><td id="q=CQ" class="">패턴과 질감</td><td id="GMML" class="">차선 점선과 무광 아스팔트의 가는 입자</td><td id="Z}\:" class="">도로의 방향을 읽을 수 있고 배경의 대비가 차량보다 작다.</td></tr></tbody></table></div></details><details id="423a8c34-96d6-8144-be28-f78c4f9749a8" open="" class="toggle" dir="auto"><summary>AI 사용 기록</summary><div class="indented"><p id="423a8c34-96d6-818c-9053-fdfbf75ecc8d" class="" dir="auto"><strong>페이지 흐름 개편 기록</strong> · <time datetime="2026-12-01" data-notion-date-format="relative">@2026년 12월 1일</time></p><p id="429a8c34-96d6-818b-a259-fe5e26201927" class="" dir="auto"><strong>요청</strong> · 강의 1~41페이지를 분석한 작업 지시서에 따라 기존 Notion 페이지를 직접 개편.</p><p id="429a8c34-96d6-81fd-a380-cc1fecef6071" class="" dir="auto"><strong>사용한 요청의 핵심</strong> · “이 작업 지시서대로 내 Notion CodeBlue Rush 페이지를 직접 수정해줘. 내가 원하는 것은 전문 웹 디자이너의 수준이야.”</p><p id="429a8c34-96d6-811f-b728-d47b1fc46ab7" class="" dir="auto"><strong>기록 주체</strong> · 아래는 ChatGPT가 실제 페이지에 적용한 편집 기록이다. 사용자가 직접 문구를 고쳤거나 사용자 테스트를 마쳤다는 기록으로 해석하지 않는다.</p><table id="429a8c34-96d6-8161-8354-c5386751ed2a" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="429a8c34-96d6-81a8-9ade-df1a29348999" dir="ltr"><th id="nn;I" class="simple-table-header-color simple-table-header">수정 전</th><th id="VyGc" class="simple-table-header-color simple-table-header">적용한 수정</th><th id="KisG" class="simple-table-header-color simple-table-header">이유</th></tr></thead><tbody><tr id="429a8c34-96d6-818b-9c91-efcfe2b9537d" dir="ltr"><td id="nn;I" class="">개발 도구·플랫폼을 특징과 같은 비중으로 배치</td><td id="VyGc" class="">시간·판단·충돌의 특징 3개로 정리, 도구는 포트폴리오로 이동</td><td id="KisG" class="">플레이의 재미를 먼저 전달</td></tr><tr id="429a8c34-96d6-817b-bff0-c4100271fbb3" dir="ltr"><td id="nn;I" class="">실제 화면 35% / 콘셉트 65% 열 배치</td><td id="VyGc" class="">실제 화면을 독립된 큰 블록으로, 콘셉트는 보관 토글로 이동</td><td id="KisG" class="">실제 모습과 분위기 이미지를 구분</td></tr><tr id="429a8c34-96d6-81b3-aeb3-f8966f16486a" dir="ltr"><td id="nn;I" class="">본문 해시태그와 기획노트의 대표 키워드가 다름</td><td id="VyGc" class="">긴박한 출동·신중한 판단·무사 후송으로 통일</td><td id="KisG" class="">페이지와 기획노트의 메시지를 일치</td></tr><tr id="429a8c34-96d6-814e-a638-e4cbf8725a17" dir="ltr"><td id="nn;I" class="">한 판의 흐름과 4단계 로드맵 없음</td><td id="VyGc" class="">세 장면과 4단계 표 추가</td><td id="KisG" class="">진행 순서와 현재 상태를 설명</td></tr><tr id="429a8c34-96d6-8103-9168-d903b2d821e6" dir="ltr"><td id="nn;I" class="">기존 FAQ의 “어떤 게임인가요?”</td><td id="VyGc" class="">출시일·가격 질문으로 교체, 미정으로 답변</td><td id="KisG" class="">소개의 반복을 줄이고 남는 궁금증에 답함</td></tr></tbody></table><p id="429a8c34-96d6-8104-b94c-f6250dd48195" class="" dir="auto"><strong>FAQ 제안 → 최종 적용</strong> · 작업 지시서의 “화면에서는 핸들, 페달, D/R 선택으로 조작합니다”를 기존 페이지의 더 구체적인 “핸들 드래그, 페달 길게 누르기, D/R 선택”으로 보완했다. 이는 기존 기록에 근거한 문구 편집이며 이번에 조작을 재검증했다는 뜻은 아니다.</p><p id="429a8c34-96d6-814f-b0aa-cb3575287d4d" class="" dir="auto"><strong>미정 처리</strong> · 실제로 AI가 지어낸 날짜나 플랫폼을 되돌린 사례는 이번 편집에 없다. 출처가 없는 계획을 새로 넣지 않고 미정으로 유지했다. 가상의 오류 수정 기록을 만들지 않았다.</p><p id="429a8c34-96d6-8173-8550-ee03b744e0f8" class="" dir="auto"><strong>제외한 방향</strong> · 콘셉트 이미지를 실제 화면보다 크게 홍보하는 배치, 첫 화면에 소스 링크를 함께 강조하는 배치, 확정되지 않은 출시 일정 추가를 제외했다.</p><hr id="429a8c34-96d6-81f8-8f55-e99e4ecf3919" dir="auto"/><p id="429a8c34-96d6-81ff-90ba-ca7a4af14793" class="" dir="auto"><strong>제작 도구</strong> · ChatGPT. 아래는 이전 이미지 제작과 페이지 편집의 기존 기록입니다. 이전 검수의 체크 상태는 이번 개편 이후 재검증 결과를 뜻하지 않습니다.</p><table id="423a8c34-96d6-8140-867b-d334042c198e" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="423a8c34-96d6-810b-a70e-c90ab038c274" dir="ltr"><th id="Y}B@" class="simple-table-header-color simple-table-header">산출물</th><th id="mc?F" class="simple-table-header-color simple-table-header">고른 이유</th><th id="Ionr" class="simple-table-header-color simple-table-header">고친 부분과 버린 방향</th></tr></thead><tbody><tr id="423a8c34-96d6-81fd-ba13-f61eeb1d3ed8" dir="ltr"><td id="Y}B@" class="">대표 이미지</td><td id="mc?F" class="">교차로 중앙의 구급차로 게임의 시점과 주인공을 한 번에 보여 준다.</td><td id="Ionr" class="">굽은 도로 시안보다 차량이 크고 중앙에 있는 교차로 시안을 선택했다. 제목은 Notion 문구로 배치했다.</td></tr><tr id="423a8c34-96d6-81e2-a446-d909080c20c7" dir="ltr"><td id="Y}B@" class="">구급차 캐릭터</td><td id="mc?F" class="">차체와 경광등이 보여서 조작 대상을 소개하기 쉽다.</td><td id="Ionr" class="">단색 배경과 정사각형 구도로 정리했다.</td></tr><tr id="423a8c34-96d6-81f4-8e1d-eb390b26c414" dir="ltr"><td id="Y}B@" class="">병원 접근 장면</td><td id="mc?F" class="">후송 중 주변 교통을 살펴야 하는 상황을 보여 준다.</td><td id="Ionr" class="">커버와 색·도로 질감을 통일했다. 실제 화면과 나란히 놓고 콘셉트 이미지임을 캡션에 표시했다.</td></tr><tr id="423a8c34-96d6-816f-9947-ef5619139308" dir="ltr"><td id="Y}B@" class="">게임 아이콘</td><td id="mc?F" class="">작은 크기에서도 흰 차체와 붉은 경광등이 분리된다.</td><td id="Ionr" class="">측면 표시, 차체 선, 분할 창을 빼고 실루엣을 남겼다.</td></tr><tr id="423a8c34-96d6-81d9-9eb5-fd346f1c7912" dir="ltr"><td id="Y}B@" class="">소개와 FAQ</td><td id="mc?F" class="">목표, 조작, 체험 링크를 바로 찾을 수 있게 했다.</td><td id="Ionr" class="">고정 플레이 시간이나 정식 출시일을 덧붙인 홍보 문장은 제외했다.</td></tr></tbody></table><details id="423a8c34-96d6-8196-a082-c407f07d6fd9" open="" class="toggle" dir="auto"><summary>사용한 이미지 프롬프트</summary><div class="indented"><ul id="423a8c34-96d6-8120-a074-eee0cba19548" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>공통</strong> · 원본 2D 탑다운 게임 콘셉트 일러스트. 단순한 기하학 실루엣, 무광 아스팔트 질감. 딥 네이비 <code>#10243A</code>, 슬레이트 <code>#34475A</code>, 미스트 블루 <code>#9FB4C5</code>, 웜 화이트 <code>#F3F1EA</code>, 붉은색 <code>#E5484D</code>는 경광등에만. 글자, 로고, 실제 인물, 게임 UI 없이.</li></ul><ul id="423a8c34-96d6-816e-b27a-ffd7784589ca" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>커버 A·B</strong> · 16:9. 굽은 도로의 구급차와 직선 교차로 중앙의 구급차를 각각 비교. 세로 중앙 띠 안에 흰 차체와 차선이 남도록 구성. B는 저녁의 교차로를 수직 탑다운으로 본다.</li></ul><ul id="423a8c34-96d6-8122-860a-ec03f6220df7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>캐릭터</strong> · 1:1. 구급차를 위에서 비스듬히 바라본 모습. 슬레이트 단색 배경에 흰 차체, 짙은 유리창, 붉은 경광등 하나.</li></ul><ul id="423a8c34-96d6-81c3-a300-f4470095d406" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>장면</strong> · 4:3. 위에서 내려다본 병원 진입로, 몇 대의 교통 차량과 흰 구급차. 차선과 방향이 읽히도록 배치.</li></ul><ul id="423a8c34-96d6-8106-9deb-c37fff827d84" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>아이콘 초안</strong> · 1:1. 짙은 남색 단색 배경, 옆모습 구급차 한 대. 흰색 차량과 두 바퀴, 붉은 경광등. 16px에서도 실루엣이 보이도록 여백을 둔다.</li></ul><ul id="423a8c34-96d6-8111-a80b-def2fe567344" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>아이콘 수정</strong> · 차체 비율, 배경색, 방향을 유지. 십자 표시와 측면 무늬, 창문 분할을 빼고 앞유리와 경광등만 간단히 남긴다.</li></ul></div></details><div id="423a8c34-96d6-8188-ac04-e168d999b6cf" class="column-list" data-notion-column-list="" dir="auto"><div id="423a8c34-96d6-81b9-8c40-c687e6184a5f" style="width:68%" class="column" data-notion-column-ratio="0.68" dir="auto"><figure id="423a8c34-96d6-817f-a628-da84290b2abd" class="image" data-notion-image="CodeBlueRush-Cover.png" dir="ltr"><a href="CodeBlueRush-Cover.png"><img src="CodeBlueRush-Cover.png"/></a><figcaption>대표 이미지 · AI 콘셉트 이미지</figcaption></figure></div><div id="423a8c34-96d6-8138-b461-caed8daec875" style="width:32%" class="column" data-notion-column-ratio="0.32" dir="auto"><figure id="423a8c34-96d6-8146-9762-e85af9678dee" class="image" data-notion-image="CodeBlueRush-Icon.png" dir="ltr"><a href="CodeBlueRush-Icon.png"><img src="CodeBlueRush-Icon.png"/></a><figcaption>최종 구급차 아이콘 · AI 콘셉트 이미지</figcaption></figure></div></div><ul id="423a8c34-96d6-8113-9271-c9fd6869fad8" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-on" disabled="" checked=""/> <span class="to-do-children-checked">커버, 본문 이미지, 아이콘의 팔레트와 차체 형태를 통일</span><div class="indented"></div></li></ul><ul id="423a8c34-96d6-819c-8250-d3bba7142ebe" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-on" disabled="" checked=""/> <span class="to-do-children-checked">콘셉트 이미지와 실제 WebGL 캡처에 각각 캡션 표시</span><div class="indented"></div></li></ul><ul id="423a8c34-96d6-81a2-8c73-e2b7d7a88a6d" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-on" disabled="" checked=""/> <span class="to-do-children-checked">아이콘 · 기존 제작 기록에서 16px 원색·회색조·명암 반전의 차체 식별 확인. 게시 화면의 작은 페이지 아이콘에서도 구급차 형태를 확인했습니다.</span><div class="indented"></div></li></ul><ul id="423a8c34-96d6-8160-b23a-fa6486395fbb" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-on" disabled="" checked=""/> <span class="to-do-children-checked">로그아웃 상태에서 커버의 구급차와 첫 화면의 문구, 실제 주행 캡처, FAQ 5개 표시 확인</span><div class="indented"></div></li></ul><ul id="423a8c34-96d6-818c-b993-fa8ea909f03e" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-off" disabled=""/> <span class="to-do-children-unchecked">처음 보는 사람에게 5초간 보여 준 뒤 첫인상 한 줄 받기</span><div class="indented"></div></li></ul></div></details></div></details><p id="423a8c34-96d6-80c8-8dc5-c8c3843c740c" class="" dir="auto">
+</p><hr id="429a8c34-96d6-8132-b4d7-da8e197b91db" dir="auto"/><aside class="block-color-blue_background callout" data-notion-callout="" data-notion-callout-icon="🚑" data-notion-callout-background="blue_background" style="white-space:pre-wrap;display:flex" id="429a8c34-96d6-81c1-b64d-e58541cc436d" dir="ltr"><div style="font-size:1.5em"><span class="icon" data-emoji="🚑"></span></div><div style="width:100%"><p id="429a8c34-96d6-81fa-9995-c6651a04cfea" class="" dir="auto"><strong><a href="https://hyunu0703.github.io/CodeBlue_Rush/">▶ 브라우저에서 데모 플레이</a></strong></p><p id="429a8c34-96d6-815f-aa4b-e97ed3127a71" class="" dir="auto">설치 없이 실행하고, 직접 구급차를 운전해 보세요.</p></div></aside></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
