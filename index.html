@@ -1,422 +1,708 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#111f27"><meta name="description" content="이현우의 Unity 게임 개발 포트폴리오. CodeBlue Rush의 차량 주행, 환자 상태, 교통 AI, 시드 기반 도로 생성을 소개합니다.">
-<meta property="og:title" content="CodeBlue Rush — 이현우 · Game Developer"><meta property="og:description" content="속도와 안전 사이, 하나의 후송 경험을 만드는 시스템 설계."><meta property="og:type" content="website">
-<title>CodeBlue Rush — 이현우 · Game Developer</title><link rel="icon" href="images/icon.png"><!-- embedded-styles:start -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#112630">
+  <meta name="description" content="혼잡한 도시를 달려 환자를 병원까지 이송하는 2D 탑다운 구급차 드라이빙 게임.">
+  <meta property="og:title" content="CodeBlue Rush">
+  <meta property="og:description" content="혼잡한 도시를 달려 환자를 병원까지 이송하는 2D 탑다운 구급차 드라이빙 게임.">
+  <meta property="og:type" content="website">
+  <title>CodeBlue Rush</title>
+  <link rel="icon" href="images/icon.png">
+  <!-- embedded-styles:start -->
 <style id="site-styles">
-:root{--paper:#f8faf9;--ink:#172a30;--muted:#5c6c70;--line:#dbe3e0;--red:#da4e43;--dark:#111f27;--green:#436d5d;--tint:#eaf0ed;font-family:"Pretendard","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--paper);font-synthesis:none}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:105px}
-body{margin:0}
-a{color:inherit;text-decoration:none}
-input{font:inherit}
-img{display:block;max-width:100%;height:auto}
-svg{display:block}
-h1,h2,h3,p{margin:0}
-h1,h2,h3{word-break:keep-all}
-p,dd{word-break:keep-all;overflow-wrap:break-word}
-a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #397d79;outline-offset:6px}
-::selection{background:#f4beb8;color:#172a30}
-.wrap{width:min(1200px,calc(100% - 96px));margin-inline:auto}
-.shell{width:min(1440px,calc(100% - 48px));margin-inline:auto}
-.skip{position:fixed;top:-90px;left:16px;z-index:100;background:white;padding:16px}
-.skip:focus{top:12px}
-
-.header{position:sticky;top:0;z-index:20;background:rgba(248,250,249,.96);backdrop-filter:blur(16px)}
-.header-inner{width:min(1320px,calc(100% - 96px));height:88px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:32px}
-.identity{display:flex;align-items:center;gap:15px;font-size:14px;font-weight:700;white-space:nowrap}
-.identity-mark{font:800 37px/.9 Arial,sans-serif;letter-spacing:-3px}
-.identity-mark>span{color:var(--red)}
-.identity-role{font-weight:400;color:var(--muted);margin-left:8px;font-size:13px}
-.nav{display:flex;gap:32px;font-size:14px;color:var(--muted)}
-.nav a{padding:12px 0;position:relative;white-space:nowrap}
-.nav a[aria-current]{color:var(--ink);font-weight:700}
-.nav a[aria-current]:after{content:"";position:absolute;bottom:2px;left:0;width:20px;height:2px;background:var(--red)}
-.header-source{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:700}
-.header-source svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
-.reading-progress{height:2px;background:var(--red);width:0;position:absolute;bottom:0;left:0}
-
-.hero{min-height:640px;position:relative;isolation:isolate;overflow:hidden;border-radius:18px;background:var(--dark);color:white;display:flex;align-items:center}
-.hero-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:74% 50%;z-index:-3}
-.hero-shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#091721fa 0%,#0a1923e6 25%,#0a192366 51%,#0a19230a 76%),linear-gradient(0deg,#091721a6,transparent 30%)}
-.hero-content{padding:58px 68px 93px;position:relative}
-.hero-eyebrow{display:flex;align-items:center;gap:11px;font:600 12px/1.5 Arial,sans-serif;letter-spacing:.16em;color:#c4d0d4;margin-bottom:25px}
-.medical-cross{position:relative;width:14px;height:14px}
-.medical-cross:before,.medical-cross:after{content:"";position:absolute;background:#f16b60;inset:5px 0}
-.medical-cross:after{inset:0 5px}
-.hero h1{font:800 clamp(76px,7.6vw,112px)/.91 Arial,sans-serif;letter-spacing:-.065em}
-.hero h1>span{display:block;margin-top:2px}
-.period{color:#ee6e63}
-.hero-tagline{font-size:26px;line-height:1.5;font-weight:700;letter-spacing:-.06em;margin-top:26px}
-.hero-tagline>span{color:#d4e0e3}
-.hero-description{font-size:16px;line-height:1.8;color:#bfccd1;margin-top:12px}
-.hero-actions{display:flex;align-items:center;gap:26px;margin-top:30px}
-.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:15px 23px;font-size:14px;line-height:1.5;font-weight:700;border-radius:5px;transition:background .2s,transform .2s;border:1px solid transparent}
-.button svg{width:18px;height:18px;fill:currentColor}
-.primary{background:var(--red);color:white}
-.primary:hover{background:#bb3c33;transform:translateY(-2px)}
-.hero-detail{font-size:14px;color:#e1e7e9;display:flex;align-items:center;gap:16px}
-.hero-detail>span{font-size:22px;font-weight:300}
-.hero-bottom{position:absolute;bottom:26px;left:68px;right:44px;display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:12px;color:#becbd1}
-.hero-bottom>span:first-child{font:500 10px/1.5 Arial,sans-serif;letter-spacing:.18em}
-.project-strip{display:grid;grid-template-columns:1fr 1.5fr 1.8fr .65fr;gap:30px;padding-block:35px;border-bottom:1px solid var(--line)}
-.project-strip>div{display:grid;gap:11px}
-.meta-label{font:600 10px/1.4 Arial,sans-serif;letter-spacing:.13em;color:#6c7b7b}
-.project-strip strong{font-size:14px;line-height:1.5;font-weight:600}
-.project-strip strong>span{padding-inline:4px;color:#a0adab}
-
-.section{padding-block:98px}
-.section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:36px}
-.eyebrow{font:600 11px/1.5 Arial,sans-serif;letter-spacing:.15em;color:var(--green);margin-bottom:14px}
-.section-heading h2{font-size:32px;letter-spacing:-.055em;line-height:1.45}
-.section-heading>p{font-size:14px;color:var(--muted);line-height:1.8}
-.systems-layout{display:grid;grid-template-columns:1fr 1.1fr;gap:54px}
-.system-feature{padding:32px 34px 25px;border-radius:10px;background:var(--tint);display:flex;flex-direction:column;transition:background .2s}
-.system-feature:hover{background:#e0eae4}
-.feature-top{display:flex;align-items:center;justify-content:space-between;gap:25px}
-.pill{border:1px solid #b6c9c0;border-radius:20px;padding:6px 12px;font-size:12px;color:var(--green);white-space:nowrap}
-.ecg{width:130px;height:38px;fill:none;stroke:#7a9b8b;stroke-width:1.4}
-.system-feature h3{font-size:31px;letter-spacing:-.05em;line-height:1.5;margin-top:32px}
-.system-feature>p{font-size:15px;line-height:1.85;color:var(--muted);margin-top:14px}
-.feature-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:32px;font-size:12px;color:var(--green)}
-.circle-plus{display:grid;place-items:center;width:32px;height:32px;border:1px solid #9db7a9;border-radius:50%;font-size:23px;font-weight:300}
-.system-list{display:grid}
-.system-list>a{display:flex;align-items:center;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
-.system-list>a:first-child{padding-top:10px}
-.system-list>a:last-child{border:0;padding-bottom:10px}
-.system-icon{background:#edf1ef;display:grid;place-items:center;flex:0 0 46px;height:46px;border-radius:10px;color:#4c6a60}
-.system-icon svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.5}
-.system-list h3{font-size:18px;letter-spacing:-.035em}
-.system-list p{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.7}
-.list-plus{font-size:22px;color:#72837b;margin-left:auto}
-.system-list a:hover h3{color:var(--red)}
-
-.gameplay-section{background:#eaf0ed;padding-block:75px;overflow:hidden}
-.gameplay-layout{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:100px}
-.gameplay-copy h2{font-size:44px;letter-spacing:-.065em;line-height:1.35}
-.section-intro{font-size:16px;line-height:1.9;color:var(--muted);margin-top:22px}
-.mission-flow{padding:0;list-style:none;margin:34px 0 28px}
-.mission-flow li{display:flex;gap:20px;position:relative;padding-bottom:25px}
-.mission-flow li:last-child{padding-bottom:0}
-.mission-flow li:not(:last-child):before{content:"";position:absolute;left:5px;top:10px;height:100%;width:1px;background:#c5d2cb}
-.flow-node{width:11px;height:11px;border:2px solid #648573;border-radius:50%;flex-shrink:0;margin-top:5px;z-index:1;background:#eaf0ed}
-.mission-flow li:nth-child(2) .flow-node{background:var(--green)}
-.mission-flow h3{font-size:16px;letter-spacing:-.025em}
-.mission-flow p{font-size:14px;line-height:1.7;margin-top:7px;color:var(--muted)}
-.text-link{font-size:14px;display:inline-block;font-weight:600;text-decoration:underline;text-decoration-color:#99afa4;text-underline-offset:6px}
-.text-link:hover{color:var(--red)}
-.gameplay-figure{margin:0;justify-self:center;width:100%;max-width:400px}
-.capture-mat{background:#192b30;border-radius:12px;position:relative;padding:40px 47px 32px;box-shadow:0 16px 32px #1a382415}
-.capture-label{position:absolute;left:22px;top:16px;color:#b7cac3;font:500 9px/1 Arial,sans-serif;letter-spacing:.16em}
-.capture-link{display:block;max-width:270px;margin:auto;border:1px solid #ffffff25;transition:transform .2s}
-.capture-link:hover{transform:scale(1.015)}
-.capture-link img{width:100%;height:auto}
-.capture-hint{color:#b7cac3;font:10px/1 Arial,sans-serif;display:block;margin-top:16px}
-.capture-corner{color:#b7cac3;position:absolute;bottom:23px;right:20px;font-size:22px}
-.gameplay-figure figcaption{font-size:12px;color:#5e726b;line-height:1.8;margin-top:16px;text-align:center}
-
-.engineering{padding-bottom:70px}
-.case-nav{display:flex;gap:12px;padding-bottom:34px;border-bottom:1px solid var(--line)}
-.case-nav a{border:1px solid #d4ded8;border-radius:22px;padding:10px 18px;font-size:13px;color:var(--muted);transition:background .2s}
-.case-nav a:hover{background:var(--tint);color:var(--ink)}
-.case-study{padding-block:62px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:76px;align-items:center;scroll-margin-top:100px}
-.red{color:var(--red)!important}
-.case-copy h3{font-size:28px;line-height:1.5;letter-spacing:-.055em}
-.case-problem{font-size:15px;line-height:1.85;color:var(--muted);margin-top:20px}
-.case-explanation{display:grid;gap:17px;margin:24px 0}
-.case-explanation>div{display:grid;grid-template-columns:34px 1fr;gap:17px;font-size:14px;line-height:1.85}
-.case-explanation dt{font-weight:700}
-.case-explanation dd{margin:0;color:var(--muted)}
-.code-links{display:flex;flex-wrap:wrap;gap:13px}
-.code-links a{font:12px/1.6 Consolas,"Courier New",monospace;display:flex;align-items:center;gap:8px;border-bottom:1px solid #c2d0c8;padding-bottom:4px;overflow-wrap:anywhere;max-width:100%}
-.code-links a>span{font-weight:700;color:var(--green)}
-.code-links a:hover{color:var(--red)}
-.impact-demo,.diagram-panel{background:#f0f4f1;border:1px solid #e0e7e2;border-radius:10px;overflow:hidden;padding:25px}
-.demo-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;font-weight:600}
-.demo-tag{font-size:10px;white-space:nowrap;border:1px solid #c6d4cb;color:#536e60;border-radius:3px;padding:4px 7px;font-weight:400}
-.impact-visual{padding-top:10px}
-.impact-road{position:relative;height:137px;width:100%;margin-top:8px;overflow:hidden}
-.impact-road:before{content:"";position:absolute;left:0;right:0;top:60px;height:1px;background:repeating-linear-gradient(90deg,#d0dbd3 0 9px,transparent 9px 16px)}
-.demo-car{position:absolute;width:40px;height:73px;border-radius:8px;box-shadow:0 3px 6px #14261c18;top:29px;left:calc(50% - 56px)}
-.ambulance{background:#fff;border:1px solid #ccd6d0;transform:rotate(90deg)}
-.ambulance:before,.ambulance:after{content:"";position:absolute;left:4px;right:4px;height:4px;background:#e66b62;top:22px}
-.ambulance:after{top:auto;bottom:12px}
-.ambulance i{position:absolute;top:7px;left:6px;right:6px;height:12px;background:#a1b3b4;border-radius:3px}
-.ambulance b{font:700 22px/1 Arial,sans-serif;color:var(--red);position:absolute;bottom:20px;left:13px}
-.other-car{background:#688e7c;left:calc(50% + 31px);transform:rotate(90deg);transition:transform .2s}
-.other-car:before{content:"";position:absolute;top:12px;left:5px;right:5px;height:15px;background:#355d4b;border-radius:4px}
-.impact-mark{position:absolute;left:calc(50% + 4px);top:45px;width:20px;height:35px;border:1px solid #de9188;border-radius:50%;background:#e8bbb028}
-.impact-vector{position:absolute;top:62px;left:calc(50% - 112px);width:30px;height:2px;background:var(--red)}
-.angle-label{display:block;text-align:center;font-size:12px;color:var(--muted);margin-top:-6px;margin-bottom:24px}
-.impact-controls label{display:flex;justify-content:space-between;font-size:13px;font-weight:600}
-.impact-controls output{font:600 14px Arial,sans-serif;color:var(--green)}
-input[type=range]{display:block;width:100%;margin:15px 0 10px;accent-color:var(--green);height:18px;cursor:pointer}
-.range-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
-.impact-results{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:23px;padding-top:20px;border-top:1px solid #d3dfd6}
-.impact-results>div{display:grid;gap:9px}
-.impact-results span{font-size:12px;color:var(--muted)}
-.impact-results strong{font:600 28px/1.3 Arial,sans-serif;letter-spacing:-.035em}
-.impact-results small{font-size:12px;font-weight:400}
-.demo-note{font-size:11px;color:var(--muted);line-height:1.8;margin-top:18px}
-.formula{display:block;font:11px/1.7 Consolas,monospace;margin-top:16px;padding:12px;background:#e3ebe5;border-radius:4px;color:#4f6a5a;overflow-wrap:anywhere}
-.intersection{width:100%;margin-top:25px;border-radius:6px}
-.decision-list{display:grid;gap:13px;margin-top:22px}
-.decision-list>div{display:flex;align-items:center;gap:10px;font-size:13px}
-.decision-list>div>span{border:1px solid #9cb6a5;width:17px;height:17px;font-size:11px;color:var(--green);display:grid;place-items:center;border-radius:50%;flex-shrink:0}
-.diagram-conclusion{font-size:12px;color:var(--green);margin-top:22px;padding-top:18px;border-top:1px solid #d5e0d7;line-height:1.8}
-.seed-display{padding:30px 0 15px;text-align:center}
-.seed-display>span{font:10px/1.4 Arial,sans-serif;letter-spacing:.16em;color:var(--muted);display:block}
-.seed-display strong{display:block;font-size:31px;font-weight:600;letter-spacing:-.04em;margin-top:10px}
-.seed-display p{font-size:12px;color:var(--muted);margin-top:8px}
-.route-visual{padding:0 3px 22px}
-.route-visual svg{width:100%;height:110px}
-.route-visual>span{display:block;text-align:center;font-size:11px;color:var(--muted)}
-.generation-steps{padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin:0;gap:8px}
-.generation-steps li{background:#e3ebe5;padding:15px 8px;text-align:center;border-radius:4px;display:grid;gap:8px}
-.generation-steps strong{font-size:13px}
-.generation-steps span{font-size:10px;color:var(--muted)}
-.more-systems{display:grid;grid-template-columns:1fr 1fr;gap:76px;padding-block:42px}
-.more-systems h3{font-size:19px;letter-spacing:-.04em;margin:10px 0 14px}
-.more-systems p{font-size:14px;line-height:1.9;color:var(--muted)}
-.more-systems .text-link{font-size:12px;margin-top:20px}
-.evidence{border-block:1px solid var(--line)}
-.evidence summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0;font-size:13px;color:var(--muted)}
-.evidence summary::-webkit-details-marker{display:none}
-.evidence summary>span{font-size:20px;font-weight:300}
-.evidence[open] summary>span{transform:rotate(45deg)}
-.evidence>div{padding:0 0 22px;display:grid;gap:10px}
-.evidence p{font-size:12px;line-height:1.9;color:var(--muted);max-width:900px}
-
-.play-section{background:#182b30;border-radius:14px;color:#f2f6f3;padding:65px 72px;display:grid;grid-template-columns:1.2fr 1fr;gap:90px}
-.play-main .eyebrow{color:#a2c1b1}
-.play-main h2{font-size:37px;line-height:1.4;letter-spacing:-.055em}
-.play-main>p:not(.eyebrow){font-size:15px;color:#aebfba;margin-top:16px}
-.play-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-.outline{color:#e3ece6;border-color:#5a716a}
-.outline:hover{background:#30453e}
-.play-note{font-size:11px;color:#aebfba;display:block;margin-top:16px}
-.controls{border-left:1px solid #43564f;padding-left:42px;align-self:center}
-.controls h3{font:500 10px/1.5 Arial,sans-serif;letter-spacing:.17em;color:#abc0b5;margin-bottom:25px}
-.controls dl{margin:0;display:grid;gap:17px}
-.controls dl>div{display:flex;gap:20px;align-items:center}
-.controls dt{width:90px;display:flex;gap:5px}
-.controls dd{margin:0;font-size:13px;color:#dde6df}
-kbd{min-width:29px;border:1px solid #648075;border-bottom-width:3px;border-radius:4px;padding:6px 8px;font:12px/1 Arial,sans-serif;text-align:center;color:#ebf0ec}
-.controls>p{font-size:11px;line-height:1.9;color:#aebfba;margin-top:26px}
-.footer{padding-block:45px 34px;display:grid;grid-template-columns:1fr auto;gap:27px}
-.footer-name{font-size:17px;font-weight:700;display:flex;align-items:center;gap:14px}
-.footer-name>span{font:12px Arial,sans-serif;color:var(--muted);font-weight:400}
-.footer p{font-size:12px;color:var(--muted);margin-top:12px}
-.footer-links{display:flex;align-items:center;gap:26px;font-size:12px;color:var(--muted)}
-.footer-links a:hover{color:var(--red)}
-.footer-caption{grid-column:1/-1;border-top:1px solid var(--line);padding-top:24px;color:#71827c;font:10px/1.5 Arial,sans-serif;letter-spacing:.1em}
-
-@media(min-width:1600px){.hero{min-height:690px}
-.hero-content{padding-left:84px}
-.hero-bottom{left:84px}
-.hero h1{font-size:120px}
+:root {
+  --paper: #f8f4ed;
+  --panel: #fffcf6;
+  --ink: #102630;
+  --muted: #495a60;
+  --navy: #112630;
+  --navy-deep: #0e2029;
+  --light: #fdfbf6;
+  --light-muted: #d1dee0;
+  --line: #cccac1;
+  --red: #b94135;
+  --red-hover: #9e3328;
+  --focus: #006c87;
+  --gutter: 24px;
+  font-family: Arial, "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
 }
 
-@media(max-width:1100px){.wrap{width:calc(100% - 80px)}
-.header-inner{width:calc(100% - 80px)}
-.identity-role{display:none}
-.hero-content{padding-left:44px}
-.hero-bottom{left:44px;right:30px}
-.hero h1{font-size:94px}
-.hero-shade{background:linear-gradient(90deg,#0b1a24 0%,#0b1a24db 35%,#0b1a2450 68%,#0b1a2410),linear-gradient(0deg,#0b1a24bb,transparent 35%)}
-.systems-layout{gap:32px}
-.section-heading h2{font-size:29px}
-.system-feature{padding:28px}
-.system-feature h3{font-size:28px}
-.gameplay-layout{gap:50px}
-.case-study{gap:36px}
-.case-copy h3{font-size:26px}
-.play-section{padding:54px 45px;gap:42px}
-.play-main h2{font-size:32px}
-.controls{padding-left:30px}
-.project-strip{grid-template-columns:.7fr 1.2fr 1.6fr .6fr;gap:18px}
-.project-strip strong{font-size:12px}
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 16px;
 }
 
-@media(max-width:760px){html{scroll-padding-top:90px}
-.header-inner{height:74px;width:calc(100% - 40px);gap:18px}
-.nav{gap:18px;font-size:12px}
-.header-source{font-size:12px}
-.header-source svg{display:none}
-.identity{gap:9px;font-size:13px}
-.identity-mark{font-size:31px}
-.shell{width:calc(100% - 32px)}
-.wrap{width:calc(100% - 48px)}
-.hero{min-height:610px;border-radius:12px}
-.hero h1{font-size:85px}
-.hero-content{padding:42px 30px 86px}
-.hero-art{object-position:62% 50%}
-.hero-shade{background:linear-gradient(90deg,#0b1a24f0,#0b1a24bc 38%,#0b1a2450),linear-gradient(0deg,#0b1a24b0,transparent 45%)}
-.hero-bottom{left:30px;right:24px;bottom:24px;align-items:flex-start;flex-direction:column;gap:7px}
-.hero-bottom>span:first-child{font-size:9px}
-.hero-bottom>span:last-child{font-size:10px}
-.hero-tagline{font-size:24px}
-.hero-eyebrow{font-size:10px}
-.project-strip{grid-template-columns:1fr 1.5fr;gap:26px 22px;padding-block:28px}
-.project-strip strong{font-size:13px}
-.section{padding-block:65px}
-.section-heading{display:block;margin-bottom:26px}
-.section-heading h2{font-size:28px}
-.section-heading>p{margin-top:16px}
-.systems-layout{grid-template-columns:1fr;gap:22px}
-.system-feature{min-height:310px;padding:28px}
-.system-feature h3{margin-top:23px;font-size:30px}
-.system-list>a{padding-block:20px}
-.system-list>a:first-child{padding-top:16px}
-.system-list>a:last-child{padding-bottom:16px}
-.system-list h3{font-size:17px}
-.system-list p{font-size:12px}
-.gameplay-section{padding-block:60px}
-.gameplay-layout{grid-template-columns:1fr;gap:42px}
-.gameplay-copy h2{font-size:39px}
-.gameplay-figure{max-width:375px}
-.capture-mat{padding-inline:47px}
-.case-nav{gap:8px;padding-bottom:26px;flex-wrap:wrap}
-.case-nav a{padding:9px 13px;font-size:12px}
-.case-study{grid-template-columns:1fr;gap:28px;padding-block:38px}
-.case-copy h3{font-size:27px}
-.case-explanation{margin-top:20px}
-.impact-demo,.diagram-panel{max-width:540px;width:100%;justify-self:center}
-.more-systems{gap:28px;grid-template-columns:1fr;padding-block:35px}
-.more-systems article+article{border-top:1px solid var(--line);padding-top:25px}
-.play-section{grid-template-columns:1fr;padding:36px 28px;gap:36px}
-.play-main h2{font-size:33px}
-.controls{border-left:0;padding-left:0;border-top:1px solid #43564f;padding-top:28px}
-.controls dl{grid-template-columns:1fr 1fr;gap:20px}
-.controls dl>div{display:block}
-.controls dd{margin-top:10px;font-size:12px}
-.controls dt{height:30px;width:auto}
-.footer{padding-top:34px;gap:23px}
-.footer-links{gap:15px}
-.footer-name{gap:10px;font-size:15px}
-.footer-name>span{font-size:10px}
+body {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
 }
 
-@media(max-width:440px){.header-inner{gap:12px}
-.nav{gap:13px;font-size:11px}
-.header-source{font-size:11px}
-.identity{font-size:12px;gap:7px}
-.identity-mark{font-size:28px}
-.hero{min-height:605px}
-.hero-content{padding-inline:24px}
-.hero h1{font-size:76px}
-.hero-description{font-size:15px}
-.hero-tagline{font-size:22px}
-.hero-actions{gap:19px;flex-wrap:wrap;margin-top:26px}
-.hero-detail{font-size:12px;gap:12px}
-.hero-actions .button{padding-inline:18px;font-size:13px}
-.hero-bottom{left:24px}
-.section-heading h2{font-size:25px}
-.system-feature{padding:25px}
-.system-feature h3{font-size:28px}
-.ecg{width:100px}
-.system-feature>p{font-size:14px}
-.system-list>a{gap:14px}
-.system-list h3{font-size:16px}
-.system-list p{font-size:11px}
-.system-icon{flex-basis:40px;height:40px}
-.case-copy h3{font-size:25px}
-.impact-demo,.diagram-panel{padding:21px}
-.demo-heading{font-size:13px}
-.formula{font-size:10px}
-.generation-steps span{font-size:9px}
-.play-actions .button{font-size:12px;padding-inline:15px}
-.footer-links{flex-direction:column;align-items:flex-end;gap:13px}
-.footer p{font-size:11px}
+h1, h2, h3, p, figure, dl, dd { margin: 0; }
+
+h1, h2, h3, p, dd {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
-*,*:before,*:after{transition:none!important;animation:none!important}
+h2 {
+  font-size: clamp(1.75rem, 3.35vw, 2.65rem);
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -.052em;
 }
 
-/* Reading sizes stay comfortable across desktop and mobile layouts. */
-.hero-content{min-width:0;width:100%}
-
-.section-heading>p,.system-feature>p,.mission-flow p,.case-problem,.case-explanation>div,.more-systems p{font-size:1rem}
-
-.nav,.button,.hero-detail,.project-strip strong,.pill,.feature-bottom,.system-list p,.text-link,.code-links a,.demo-heading,.impact-controls label,.range-labels,.impact-results span,.decision-list>div,.diagram-conclusion,.seed-display p,.generation-steps strong,.generation-steps span,.evidence summary,.controls dd,.controls>p,.play-note,.footer-links{font-size:.875rem}
-
-.meta-label,.eyebrow,.demo-tag,.capture-label,.capture-hint,.gameplay-figure figcaption,.demo-note,.angle-label,.route-visual>span,.evidence p,.controls h3{font-size:.75rem}
-
-.generation-steps li{padding-inline:5px}
-
-.impact-results small{font-size:.875rem}
-
-@media(max-width:760px){.header-source{display:none}
-.header-inner{gap:12px}
-.nav{gap:18px}
-.hero-content{padding-right:30px}
-.system-list p{font-size:.875rem}
-.system-list h3{line-height:1.5}
-.feature-bottom{line-height:1.8}
-.circle-plus{flex-shrink:0}
-.code-links a{font-size:.8125rem}
-.play-actions .button{font-size:.875rem}
-.generation-steps span{font-size:.75rem}
+h3 {
+  font-size: 1.25rem;
+  line-height: 1.35;
+  letter-spacing: -.035em;
 }
 
-@media(max-width:440px){.hero h1{font-size:clamp(46px,16vw,70px)}
-.hero-content{padding-inline:24px}
-.nav{font-size:.875rem;gap:14px}
-.identity{font-size:.8125rem}
-.hero-actions{gap:16px}
-.hero-detail{font-size:.8125rem}
-.hero-eyebrow{font-size:11px;letter-spacing:.1em}
-.system-feature{padding:24px}
-.feature-top{gap:14px}
-.ecg{width:82px}
-.pill{font-size:.8125rem}
-.generation-steps strong{font-size:.8125rem}
-.demo-heading{font-size:.8125rem}
-.demo-tag{font-size:.6875rem}
-.formula{font-size:11px}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
 
-@media(max-width:350px){.nav{font-size:.75rem;gap:10px}
-.header-inner{width:calc(100% - 32px)}
-.hero-actions{align-items:flex-start;flex-direction:column;gap:12px}
-.hero-content{padding-bottom:96px}
-.hero-description{font-size:14px}
-.project-strip strong{font-size:13px}
-.generation-steps{grid-template-columns:1fr}
-.generation-steps li{display:flex;justify-content:space-between;padding:12px}
+a { color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.wrap {
+  width: min(1200px, calc(100% - 2 * var(--gutter)));
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 5;
+  top: 12px;
+  left: var(--gutter);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  background: var(--panel);
+  color: var(--ink);
+  transform: translateY(-150%);
+}
+
+.skip-link:focus { transform: none; }
+
+.site-header, .hero, .play, .site-footer {
+  --focus: #8fdeed;
+  background: var(--navy);
+  color: var(--light);
+}
+
+.header-inner, .footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.header-inner {
+  min-height: 70px;
+  border-bottom: 1px solid #4a6068;
+}
+
+.brand {
+  width: fit-content;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -.03em;
+}
+
+a.brand, .site-nav a, .site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(16px, 2.7vw, 36px);
+}
+
+.site-nav a, .site-footer a { font-weight: 700; }
+
+.site-nav a:hover, .site-footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.hero {
+  padding-block: clamp(32px, 5.2vw, 72px);
+  background: radial-gradient(ellipse at 82% 55%, #203b46, var(--navy) 66%, var(--navy-deep));
+}
+
+.hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .96fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+}
+
+.hero h1 {
+  font-size: clamp(2.875rem, 6vw, 5.1rem);
+  font-weight: 900;
+  letter-spacing: -.055em;
+  line-height: 1;
+}
+
+.hero-tagline {
+  margin-top: 14px;
+  font-size: clamp(1.5rem, 3.05vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -.055em;
+}
+
+.hero-description {
+  max-width: 30em;
+  margin-top: 16px;
+  color: var(--light-muted);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border: 2px solid transparent;
+  border-radius: 7px;
+  font: inherit;
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+}
+
+.button-demo {
+  background: var(--red);
+  color: #fff;
+}
+
+.button-demo:hover { background: var(--red-hover); }
+
+.button-outline {
+  border-color: #c6d4d6;
+  color: var(--light);
+}
+
+.button-outline:hover { background: #304751; }
+
+.demo-note {
+  margin-top: 8px;
+  color: var(--light-muted);
+}
+
+.hero-art {
+  width: 100%;
+  border-radius: 10px;
+  outline: 1px solid #607580;
+  outline-offset: -1px;
+  box-shadow: 0 14px 36px #08121966;
+}
+
+.section { padding-block: clamp(36px, 5vw, 68px); }
+
+.gameplay-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: clamp(16px, 2.35vw, 28px);
+  margin-top: 24px;
+}
+
+.capture {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.capture-stage {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  padding: 16px;
+  background: radial-gradient(ellipse at center, #3c505b, #1c2d37 75%);
+}
+
+.capture-stage img {
+  width: auto;
+  max-height: 370px;
+  border-radius: 4px;
+  box-shadow: 0 4px 20px #07151eaa;
+}
+
+.capture figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 14px;
+  padding: 4px 16px;
+  font-weight: 700;
+}
+
+.capture figcaption a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: #225465;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.choices {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: 14px;
+}
+
+.choice {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(12px, 2vw, 26px);
+  padding: clamp(14px, 2.35vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.choice-icon {
+  display: grid;
+  place-items: center;
+  width: clamp(54px, 8vw, 104px);
+  aspect-ratio: 1;
+  border-radius: 12px;
+}
+
+.choice-icon svg { width: 67%; }
+
+.choice-warning .choice-icon {
+  color: #765824;
+  background: #f3e8ce;
+}
+
+.choice-safe .choice-icon {
+  color: #2b6252;
+  background: #dfece5;
+}
+
+.choice p, .flow-steps p, .result p, .feedback-copy p { color: var(--muted); }
+.choice p { margin-top: 6px; }
+
+.flow {
+  border-top: 1px solid var(--line);
+  background: #f3efe7;
+}
+
+.flow-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(22px, 3.5vw, 44px);
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flow-steps li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  padding: 20px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  text-align: center;
+}
+
+.flow-steps li + li::before {
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: calc(clamp(22px, 3.5vw, 44px) - 8px);
+  height: 12px;
+  margin-right: 4px;
+  color: #54666d;
+  background: currentColor;
+  clip-path: polygon(0 42%, 76% 42%, 58% 13%, 67% 0, 100% 50%, 67% 100%, 58% 87%, 76% 58%, 0 58%);
+  content: "";
+  transform: translateY(-50%);
+}
+
+.flow-icon {
+  width: 76px;
+  height: 55px;
+  color: #284c58;
+  margin-bottom: 8px;
+}
+
+.icon-cutout { fill: var(--panel); }
+
+.flow-steps p { margin-top: 5px; }
+
+.result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 22px;
+  margin-top: 14px;
+  padding: 16px 20px;
+  border: 1px solid #c5cfca;
+  border-radius: 10px;
+  background: #e6ebe6;
+}
+
+.play {
+  padding-block: clamp(32px, 4.25vw, 58px);
+  background: linear-gradient(104deg, var(--navy-deep), #15303d);
+}
+
+.play-layout, .feedback-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+}
+
+.play-copy .button { margin-top: 16px; }
+
+.controls {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: 10px;
+  padding-left: clamp(20px, 3vw, 44px);
+  border-left: 1px solid #59707a;
+}
+
+.controls > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 8px 10px;
+  border: 1px solid #9aaeb6;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+kbd {
+  display: block;
+  min-width: 36px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: var(--light);
+  color: var(--navy-deep);
+  font: inherit;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.feedback-layout { align-items: start; }
+
+.feedback-copy p {
+  max-width: 23em;
+  margin-top: 12px;
+  font-size: 1.125rem;
+}
+
+.feedback-form {
+  display: grid;
+  gap: 14px;
+  padding-left: clamp(20px, 3vw, 44px);
+  border-left: 1px solid var(--line);
+}
+
+.field {
+  display: grid;
+  gap: 5px;
+}
+
+.field label { font-weight: 800; }
+
+.field select, .field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 11px;
+  border: 1px solid #68787a;
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+}
+
+.field textarea { resize: vertical; }
+
+.field textarea[aria-invalid] { border-color: #795313; }
+.field-hint { color: var(--muted); }
+.field-error { color: #6f4a10; }
+.field-error:empty { margin-top: -5px; }
+
+.feedback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.button-send {
+  min-width: 120px;
+  border-color: #53646a;
+  background: #e8e7e0;
+  color: #455459;
+  cursor: not-allowed;
+}
+
+.feedback-actions p { color: var(--muted); }
+
+.footer-inner {
+  min-height: 64px;
+  padding-block: 4px;
+}
+
+.site-footer a { gap: 8px; }
+
+@media (max-width: 760px) {
+  :root { --gutter: 16px; }
+
+  .hero-layout, .gameplay-layout, .flow-steps, .play-layout, .controls, .feedback-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-layout { gap: 20px; }
+  .hero h1 { font-size: clamp(2.375rem, 9.6vw, 4.5rem); }
+
+  .choices { grid-auto-rows: auto; }
+  .capture-stage img { max-height: 460px; }
+
+  .flow-steps { gap: 10px; }
+  .flow-steps li + li::before { display: none; }
+
+  .controls, .feedback-form {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .header-inner {
+    align-items: start;
+    flex-direction: column;
+    gap: 0;
+    padding-block: 4px;
+  }
+
+  .hero-actions { flex-direction: column; }
+  .play-copy .button { width: 100%; }
+
+  .capture figcaption { padding-top: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
 </style>
-<!-- embedded-styles:end --><script src="script.js" defer></script>
+<!-- embedded-styles:end -->
+  <script src="script.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">본문으로 이동</a>
-<header class="header"><div class="header-inner"><a class="identity" href="#overview"><span class="identity-mark" aria-hidden="true">h<span>.</span></span><span>이현우 <span class="identity-role">/ Game Developer</span></span></a><nav class="nav" aria-label="주요 메뉴"><a href="#overview" aria-current="location">프로젝트</a><a href="#systems">핵심 구현</a><a href="#engineering">기술 이야기</a></nav><a class="header-source" href="https://github.com/hyunu0703/CodeBlue_Rush" target="_blank" rel="noopener noreferrer">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18c-4.3 1.3-4.3-2.2-6-2.7M15 21v-3.4c0-1 .1-1.5-.5-2.2 3.2-.4 6.5-1.6 6.5-7a5.4 5.4 0 0 0-1.5-3.7c.2-.9.2-2.1-.2-3.2 0 0-1.2-.4-3.8 1.4a13 13 0 0 0-7 0C5.9 1.1 4.7 1.5 4.7 1.5c-.4 1.1-.4 2.3-.2 3.2A5.4 5.4 0 0 0 3 8.4c0 5.4 3.3 6.6 6.5 7-.6.6-.6 1.4-.5 2.2V21"/></svg></a></div><div class="reading-progress" aria-hidden="true"></div></header>
-<main id="main">
-<section class="hero shell" id="overview" aria-labelledby="project-title"><img class="hero-art" src="images/cover.png" width="1672" height="941" alt="" fetchpriority="high"><div class="hero-shade"></div><div class="hero-content"><p class="hero-eyebrow"><span class="medical-cross" aria-hidden="true"></span>UNITY GAME DEVELOPMENT</p><h1 id="project-title">CodeBlue<br><span>Rush<span class="period">.</span></span></h1><p class="hero-tagline">늦지 않게. <span>다치지 않게.</span></p><p class="hero-description">환자의 생명을 싣고 도시를 달리는<br>2D 탑다운 구급차 드라이빙 게임.</p><div class="hero-actions"><a class="button primary" href="https://codeblue-rush.hyunu0703.workers.dev/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6z"/></svg>데모 플레이</a><a class="hero-detail" href="#systems">핵심 구현 살펴보기 <span aria-hidden="true">+</span></a></div></div><div class="hero-bottom"><span>GAMEPLAY PROGRAMMING PORTFOLIO</span><span>프로젝트 키 비주얼 · 실제 플레이 화면은 아래에서</span></div></section>
-<div class="project-strip wrap" aria-label="프로젝트 정보"><div><span class="meta-label">DEVELOPER</span><strong>이현우</strong></div><div><span class="meta-label">GENRE</span><strong>2D 드라이빙 · 싱글플레이</strong></div><div><span class="meta-label">STACK</span><strong>Unity 6 <span>/</span> C# <span>/</span> Input System</strong></div><div><span class="meta-label">PLATFORM</span><strong>WebGL</strong></div></div>
+  <a class="skip-link" href="#main">본문으로 이동</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#overview">CodeBlue Rush</a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="#overview">게임 소개</a>
+        <a href="#how-to-play">플레이 방법</a>
+        <a href="#feedback">의견 보내기</a>
+      </nav>
+    </div>
+  </header>
 
-<section class="section wrap" id="systems" aria-labelledby="systems-title"><div class="section-heading"><div><p class="eyebrow">WHAT I BUILT</p><h2 id="systems-title">운전 너머의 시스템을 만듭니다.</h2></div><p>입력이 주행으로, 주행이 환자의 상태로.<br>하나의 플레이를 이루는 구현을 연결했습니다.</p></div><div class="systems-layout"><a class="system-feature" href="#patient"><div class="feature-top"><span class="pill">핵심 게임플레이</span><svg class="ecg" viewBox="0 0 200 50" aria-hidden="true"><path d="M0 27h48l10-12 12 27 17-39 17 47 12-23h84"/></svg></div><h3>속도와 안전 사이의<br>선택을 설계하다.</h3><p>시간 경과와 차량 충돌을 환자 HP에 반영해,<br>빠르게 달리는 것 이상의 목표를 만듭니다.</p><div class="feature-bottom"><span>미션 상태 관리 · 충돌 피해 계산</span><span class="circle-plus" aria-hidden="true">+</span></div></a><div class="system-list">
-<a href="#traffic"><span class="system-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="10" y="3" width="12" height="24" rx="5"/><circle cx="16" cy="9" r="2"/><circle cx="16" cy="15" r="2"/><circle cx="16" cy="21" r="2"/><path d="M16 27v3"/></svg></span><div><h3>주변을 판단하는 교통 AI</h3><p>신호 · 경로 예약 · 출구 공간 · 보행자 점유</p></div><span class="list-plus" aria-hidden="true">+</span></a>
-<a href="#generation"><span class="system-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M3 6 12 3l9 5 8-3v22l-8 3-9-5-9 3zM12 3v22M21 8v22"/></svg></span><div><h3>재현 가능한 출동 경로</h3><p>시드 기반 생성 · 연결 검사 · 오브젝트 풀</p></div><span class="list-plus" aria-hidden="true">+</span></a>
-<a href="#driving"><span class="system-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="4"/><path d="m4 13 8 2m16-2-8 2m-4 5v8"/></svg></span><div><h3>물리 기반 차량 주행</h3><p>Rigidbody2D · 페달 응답 · 정지 시 기어 전환</p></div><span class="list-plus" aria-hidden="true">+</span></a>
-<a href="#progression"><span class="system-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M8 3h16v26H8zM12 10h8m-8 6h8m-8 6h5"/></svg></span><div><h3>실적에서 다음 일차까지</h3><p>환자 HP·사고 기록 집계 · 진행 저장</p></div><span class="list-plus" aria-hidden="true">+</span></a>
-</div></div></section>
+  <main id="main" tabindex="-1">
+    <section class="hero" id="overview" aria-labelledby="game-title">
+      <div class="wrap hero-layout">
+        <div class="hero-copy">
+          <h1 id="game-title">CodeBlue Rush</h1>
+          <p class="hero-tagline">늦지 않게. 다치지 않게.</p>
+          <p class="hero-description">혼잡한 도시를 달려 환자를 병원까지 이송하는 2D 탑다운 구급차 드라이빙 게임.</p>
+          <div class="hero-actions">
+            <a class="button button-demo" href="https://codeblue-rush.hyunu0703.workers.dev/" target="_blank" rel="noopener noreferrer">PC에서 데모 플레이</a>
+            <a class="button button-outline" href="#gameplay">플레이 화면 보기</a>
+          </div>
+          <p class="demo-note">설치 없이 PC 브라우저에서 · 새 탭에서 열림</p>
+        </div>
+        <img class="hero-art" src="images/cover.png" width="1672" height="941" alt="밤의 교차로 한가운데 있는 구급차를 위에서 내려다본 모습" fetchpriority="high">
+      </div>
+    </section>
 
-<section class="gameplay-section" id="gameplay" aria-labelledby="gameplay-title"><div class="wrap gameplay-layout"><div class="gameplay-copy"><p class="eyebrow">THE PLAY EXPERIENCE</p><h2 id="gameplay-title">빠른 도착이<br>전부는 아니니까.</h2><p class="section-intro">혼잡한 도로에서 경로를 찾고,<br>환자의 상태를 지키며 병원까지.</p><ol class="mission-flow"><li><span class="flow-node" aria-hidden="true"></span><div><h3>출동 요청을 수락하고</h3><p>시드로 구성된 도로에서 현장으로 이동합니다.</p></div></li><li><span class="flow-node" aria-hidden="true"></span><div><h3>환자를 태우고</h3><p>시간 경과에 더해 차량 충격도 HP에 반영됩니다.</p></div></li><li><span class="flow-node" aria-hidden="true"></span><div><h3>안전하게 인계합니다</h3><p>남은 HP와 사고 기록을 실적에 반영합니다.</p></div></li></ol><a class="text-link" href="#play">플레이 방법 확인하기</a></div><figure class="gameplay-figure"><div class="capture-mat"><span class="capture-label">IN-GAME CAPTURE</span><a class="capture-link" href="images/gameplay.jpg" target="_blank" rel="noopener noreferrer" aria-label="실제 게임 캡처 원본 보기"><img src="images/gameplay.jpg" width="480" height="784" alt="실제 게임 캡처. 신호등과 일반 차량이 있는 도로 위 구급차, 하단의 핸들과 페달 UI" loading="lazy"></a><span class="capture-hint">CodeBlue Rush / WebGL</span><span class="capture-corner" aria-hidden="true">+</span></div><figcaption>실제 WebGL 데모 캡처 · 현장 이동 구간<br>이미지를 선택하면 원본 크기로 볼 수 있습니다.</figcaption></figure></div></section>
+    <section class="gameplay section" id="gameplay" aria-labelledby="gameplay-title">
+      <div class="wrap">
+        <h2 id="gameplay-title">빠르게, 그리고 안전하게</h2>
+        <div class="gameplay-layout">
+          <figure class="capture">
+            <div class="capture-stage">
+              <img src="images/gameplay.jpg" width="480" height="784" alt="신호등과 다른 차량이 있는 도로 위 구급차와 화면 아래의 핸들·페달 조작부" loading="lazy">
+            </div>
+            <figcaption>
+              <span>실제 게임 화면 · 현장 이동 구간</span>
+              <a href="images/gameplay.jpg" target="_blank" rel="noopener noreferrer" aria-label="이미지 원본 보기 (새 탭에서 열림)">이미지 원본 보기 <span aria-hidden="true">↗</span></a>
+            </figcaption>
+          </figure>
+          <div class="choices">
+            <article class="choice choice-warning">
+              <div class="choice-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                  <path d="M29 13a3.5 3.5 0 0 1 6 0l18 32a3 3 0 0 1-2.6 4.5H13.6A3 3 0 0 1 11 45z"/>
+                  <path d="M32 25v9"/>
+                  <circle cx="32" cy="41" r="1" fill="currentColor"/>
+                </svg>
+              </div>
+              <div>
+                <h3>무리하게 진입하면</h3>
+                <p>차량과 부딪히면 탑승한 환자의 HP가 줄어듭니다.</p>
+              </div>
+            </article>
+            <article class="choice choice-safe">
+              <div class="choice-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                  <path d="M32 10 49 17v12c0 12-7 20-17 25-10-5-17-13-17-25V17z"/>
+                  <path d="m24 32 6 6 11-12"/>
+                </svg>
+              </div>
+              <div>
+                <h3>교차로 앞에서 감속하면</h3>
+                <p>신호와 차량을 살피며 충돌 위험을 줄일 수 있습니다.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<section class="section wrap engineering" id="engineering" aria-labelledby="engineering-title"><div class="section-heading"><div><p class="eyebrow">BEHIND THE GAMEPLAY</p><h2 id="engineering-title">플레이를 만드는 기술적 선택.</h2></div><p>문제에서 출발해 구현으로 이어지는<br>세 가지 설계 이야기.</p></div><nav class="case-nav" aria-label="기술 사례 바로가기"><a href="#patient">환자 상태와 충돌</a><a href="#traffic">교차로 진입 판단</a><a href="#generation">시드 기반 맵 생성</a></nav>
-<article class="case-study" id="patient" aria-labelledby="patient-title"><div class="case-copy"><p class="eyebrow red">MISSION & HEALTH</p><h3 id="patient-title">스치는 충돌과 정면 충돌은<br>같은 피해를 주면 안 됩니다.</h3><p class="case-problem">상대 속도의 크기만 사용하면, 옆으로 스친 접촉에도 큰 피해가 발생할 수 있습니다.</p><dl class="case-explanation"><div><dt>접근</dt><dd>접촉면의 법선에 상대 속도를 투영해 실제 충격 방향의 속도를 구합니다. 여러 접촉점에서는 가장 큰 값을 사용합니다.</dd></div><div><dt>연결</dt><dd>시간 감소와 충돌 피해를 분리하고, 환자 탑승 이후에만 차량 충돌 피해를 허용합니다.</dd></div></dl><div class="code-links"><a href="https://github.com/hyunu0703/CodeBlue_Rush/blob/main/Assets/Scripts/Missions/PatientHealth.cs" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">&lt;/&gt;</span> PatientHealth.cs</a></div></div><div class="impact-demo"><div class="demo-heading"><span>충돌 방향에 따른 피해</span><span class="demo-tag">로직 미리보기</span></div><div class="impact-visual" aria-hidden="true"><div class="impact-road"><span class="demo-car ambulance"><i></i><b>+</b></span><span class="impact-mark"></span><span class="demo-car other-car"></span><span class="impact-vector"></span></div><span class="angle-label">법선과의 각도 <span id="angle-visual">0°</span></span></div><div class="impact-controls"><label for="angle">충돌 각도 <output id="angle-value" for="angle">0°</output></label><input id="angle" type="range" min="0" max="90" value="0" step="1"><div class="range-labels"><span>정면 충돌</span><span>스치는 접촉</span></div></div><div class="impact-results" aria-live="polite" aria-atomic="true"><div><span>법선 충격 속도</span><strong id="impact-speed">60.0 <small>km/h</small></strong></div><div><span>환자 HP 감소</span><strong class="red" id="impact-damage">5.0 <small>%p</small></strong></div></div><p class="demo-note">상대 속도 60 km/h 고정. 소스의 투영·피해 보간식을 옮긴 설명용 예시이며, 게임 물리 시뮬레이션은 아닙니다.</p><code class="formula">impact = |dot(relativeVelocity, normal)|</code></div></article>
+    <section class="flow section" id="how-to-play" aria-labelledby="flow-title">
+      <div class="wrap">
+        <h2 id="flow-title">한 판의 흐름</h2>
+        <ol class="flow-steps" role="list">
+          <li>
+            <svg class="flow-icon" viewBox="0 0 88 64" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M10 27h12M5 36h15M10 45h10M27 49V22a4 4 0 0 1 4-4h28a5 5 0 0 1 4 2l13 15a6 6 0 0 1 2 4v10H27z"/>
+              <path d="M57 25v12h16M48 18v-5a3 3 0 0 0-6 0v5M45 4v2M35 8l2 2M55 8l-2 2M43 27v13m-6.5-6.5h13"/>
+              <circle cx="37" cy="50" r="5" class="icon-cutout"/>
+              <circle cx="68" cy="50" r="5" class="icon-cutout"/>
+            </svg>
+            <h3>출동</h3>
+            <p>출동 요청을 받고 현장으로 이동합니다.</p>
+          </li>
+          <li>
+            <svg class="flow-icon" viewBox="0 0 88 64" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <circle cx="24" cy="27" r="5"/>
+              <path d="M31 34v-3a5 5 0 0 1 5-5h5l13 5h4a2 2 0 0 1 0 4H15a4 4 0 0 0 0 8h46a4 4 0 0 0 4-4V27"/>
+              <path d="m24 43 21 10m0-10L24 53M13 53h43"/>
+              <circle cx="18" cy="57" r="3"/>
+              <circle cx="51" cy="57" r="3"/>
+              <circle cx="70" cy="15" r="6"/>
+              <path d="M70 21a8 8 0 0 1 8 7l3 26h-7l-4-14-4 14h-7l4-24"/>
+            </svg>
+            <h3>환자 탑승</h3>
+            <p>현장에서 환자를 구급차에 태웁니다.</p>
+          </li>
+          <li>
+            <svg class="flow-icon" viewBox="0 0 88 64" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M13 54V27h17V13h28v14h17v27zM38 54V40h12v14M44 20v12m-6-6h12M20 36h4m-4 8h4m40-8h4m-4 8h4"/>
+            </svg>
+            <h3>병원 인계</h3>
+            <p>환자를 병원까지 안전하게 이송합니다.</p>
+          </li>
+        </ol>
+        <div class="result">
+          <h3>이송 결과</h3>
+          <p>남은 환자 HP와 사고 기록이 실적에 반영됩니다.</p>
+        </div>
+      </div>
+    </section>
 
-<article class="case-study" id="traffic" aria-labelledby="traffic-title"><div class="case-copy"><p class="eyebrow red">TRAFFIC SIMULATION</p><h3 id="traffic-title">초록불이어도,<br>진입을 기다려야 할 때.</h3><p class="case-problem">신호만 보고 움직이면 교차로 안에서 경로가 겹치거나, 출구 정체로 다른 차량의 길을 막습니다.</p><dl class="case-explanation"><div><dt>접근</dt><dd>차로 그래프 위에서 신호 허가, 충돌·합류 경로의 예약, 출구의 차체 공간을 함께 검사합니다.</dd></div><div><dt>연결</dt><dd>보행자의 횡단 점유도 신호 시스템에 전달합니다. 경로 예약은 차량의 뒤쪽까지 빠져나온 후 해제합니다.</dd></div></dl><div class="code-links"><a href="https://github.com/hyunu0703/CodeBlue_Rush/blob/main/Assets/Scripts/Traffic/RoadTrafficSimulation.cs" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">&lt;/&gt;</span> RoadTrafficSimulation.cs</a></div></div><div class="diagram-panel"><div class="demo-heading"><span>교차로 진입 조건</span><span class="demo-tag">설계 개념도</span></div><svg class="intersection" viewBox="0 0 480 270" role="img" aria-labelledby="traffic-svg-title"><title id="traffic-svg-title">교차로의 경로 예약과 출구 공간을 확인하며 정지선 앞에서 대기하는 차량</title><rect width="480" height="270" rx="8" fill="#e3e9e8"/><path d="M190 0h100v270H190zM0 85h480v100H0z" fill="#263942"/><path d="M0 135h177m126 0h177M240 0v72m0 126v72" stroke="#859398" stroke-width="2" stroke-dasharray="12 10"/><path d="M201 208h78M170 95v80" stroke="#f6f7f5" stroke-width="4"/><path d="M218 252V136q0-23 30-23h190" fill="none" stroke="#6eaf9c" stroke-width="25" opacity=".18"/><path d="M218 252V136q0-23 30-23h190" fill="none" stroke="#88c7b2" stroke-width="2" stroke-dasharray="6 6"/><rect x="205" y="140" width="26" height="44" rx="6" fill="#b7d9ca"/><rect x="209" y="146" width="18" height="9" rx="2" fill="#426455"/><rect x="124" y="146" width="39" height="23" rx="5" fill="#ed6a5b"/><rect x="148" y="150" width="9" height="15" rx="2" fill="#7f4039"/><rect x="345" y="96" width="41" height="25" rx="5" fill="#a4afb5"/><rect x="392" y="96" width="41" height="25" rx="5" fill="#a4afb5"/><g fill="#253b42" font-family="sans-serif" font-size="14"><rect x="13" y="211" width="134" height="34" rx="5" fill="#fff"/><text x="26" y="233">충돌 경로 진입 대기</text><rect x="316" y="25" width="145" height="34" rx="5" fill="#fff"/><text x="329" y="47">출구 공간까지 확인</text></g><circle cx="175" cy="158" r="5" fill="#ed6a5b"/></svg><div class="decision-list"><div><span aria-hidden="true">✓</span>신호 및 횡단보도 점유 확인</div><div><span aria-hidden="true">✓</span>충돌·합류 경로 예약 확인</div><div><span aria-hidden="true">✓</span>출구에 차량 전체가 들어갈 공간 확인</div></div><p class="diagram-conclusion">모든 조건을 충족했을 때 진입합니다.</p></div></article>
+    <section class="play" id="play" aria-labelledby="play-title">
+      <div class="wrap play-layout">
+        <div class="play-copy">
+          <h2 id="play-title">이제 직접 출동해 보세요</h2>
+          <a class="button button-demo" href="https://codeblue-rush.hyunu0703.workers.dev/" target="_blank" rel="noopener noreferrer">PC에서 데모 플레이</a>
+          <p class="demo-note">새 탭에서 열림</p>
+        </div>
+        <dl class="controls" aria-label="키보드 조작">
+          <div><dt><kbd>W</kbd></dt><dd>가속</dd></div>
+          <div><dt><kbd>A·D</kbd></dt><dd>조향</dd></div>
+          <div><dt><kbd>Space</kbd></dt><dd>제동</dd></div>
+          <div><dt><kbd>E</kbd></dt><dd>정지 후 전진·후진 전환</dd></div>
+        </dl>
+      </div>
+    </section>
 
-<article class="case-study" id="generation" aria-labelledby="generation-title"><div class="case-copy"><p class="eyebrow red">PROCEDURAL GENERATION</p><h3 id="generation-title">다른 출동 경로를,<br>다시 확인할 수 있도록.</h3><p class="case-problem">매번 달라지는 도로에도 차선 연결과 구역 겹침을 검사하고, 같은 구성을 재현할 수 있어야 합니다.</p><dl class="case-explanation"><div><dt>접근</dt><dd>8자리 시드에서 도로 종류·방향·직선 구간을 결정합니다. 연결 규격과 겹침을 검사하고 잘못된 경로는 거부합니다.</dd></div><div><dt>연결</dt><dd>픽업 이후에는 병원 후송 구간을 확장합니다. 도로 오브젝트는 종류별 풀에 보관해 다음 생성에 재사용합니다.</dd></div></dl><div class="code-links"><a href="https://github.com/hyunu0703/CodeBlue_Rush/blob/main/Assets/Scripts/Missions/MissionSeedRules.cs" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">&lt;/&gt;</span> MissionSeedRules.cs</a><a href="https://github.com/hyunu0703/CodeBlue_Rush/blob/main/Assets/Scripts/Missions/MissionMapGenerator.cs" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">&lt;/&gt;</span> MissionMapGenerator.cs</a></div></div><div class="diagram-panel"><div class="demo-heading"><span>시드에서 도로까지</span><span class="demo-tag">생성 파이프라인</span></div><div class="seed-display"><span>MISSION SEED</span><strong>8자리 시드</strong><p>도로 선택 · 방향 · 직선 구간</p></div><div class="route-visual" aria-hidden="true"><svg viewBox="0 0 420 110"><path d="M32 80h90V30h115v50h150" fill="none" stroke="#d4dfdc" stroke-width="29" stroke-linejoin="round"/><path d="M32 80h90V30h115v50h150" fill="none" stroke="#527b6b" stroke-width="2" stroke-dasharray="5 6"/><circle cx="32" cy="80" r="8" fill="#527b6b"/><circle cx="387" cy="80" r="8" fill="#df584b"/></svg><span>경로 구성 원리를 나타낸 도식</span></div><ol class="generation-steps"><li><strong>규칙 해석</strong><span>도로·방향 결정</span></li><li><strong>유효성 검사</strong><span>차선 연결·구역 겹침</span></li><li><strong>구역 배치</strong><span>풀에서 재사용</span></li></ol><p class="diagram-conclusion">동일한 시드와 규칙으로 구성을 재현합니다.</p></div></article>
+    <section class="section feedback" id="feedback" aria-labelledby="feedback-title">
+      <div class="wrap feedback-layout">
+        <div class="feedback-copy">
+          <h2 id="feedback-title">플레이 의견 보내기</h2>
+          <p>어디에서 막혔나요? 불편했던 점이나 개선 아이디어를 알려주세요.</p>
+        </div>
+        <form class="feedback-form" aria-labelledby="feedback-title">
+          <div class="field">
+            <label for="feedback-type">의견 유형</label>
+            <select id="feedback-type" name="type">
+              <option value="">선택 안 함</option>
+              <option value="bug">버그 신고</option>
+              <option value="controls">조작·화면 불편</option>
+              <option value="suggestion">개선 제안</option>
+              <option value="other">기타</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="feedback-opinion">의견 (필수)</label>
+            <textarea id="feedback-opinion" name="opinion" rows="4" required aria-describedby="feedback-hint feedback-error"></textarea>
+            <p class="field-hint" id="feedback-hint">앞뒤 공백을 제외하고 1~1,000자로 입력해 주세요.</p>
+            <p class="field-error" id="feedback-error" aria-live="polite"></p>
+          </div>
+          <div class="feedback-actions">
+            <button class="button button-send" type="submit" disabled aria-describedby="feedback-status">보내기</button>
+            <p id="feedback-status" role="status">의견 접수는 준비 중입니다.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
 
-<div class="more-systems"><article id="driving"><span class="eyebrow">DRIVING</span><h3>입력과 물리 갱신의 역할 분리</h3><p>키보드와 터치 입력을 공통 조작 값으로 전달하고, 물리 갱신에서 주행에 적용합니다. 기어 전환은 요청 시점과 적용 시점 모두 정지를 확인합니다.</p><a class="text-link" href="https://github.com/hyunu0703/CodeBlue_Rush/blob/main/Assets/Scripts/Driving/AmbulanceDriveController.cs" target="_blank" rel="noopener noreferrer">주행 소스 보기</a></article><article id="progression"><span class="eyebrow">PROGRESSION</span><h3>실적 계산과 저장의 흐름 연결</h3><p>남은 환자 HP와 차량·시민 사고 기록으로 실적을 계산합니다. 진행 저장이 성공하면 다음 일차로 이동하고, 저장 실패 시에는 재시도할 수 있도록 구성했습니다.</p><a class="text-link" href="https://github.com/hyunu0703/CodeBlue_Rush/blob/main/Assets/Scripts/Missions/WaitingMissionController.cs" target="_blank" rel="noopener noreferrer">진행 관리 소스 보기</a></article></div>
-<details class="evidence"><summary>구현 근거와 검증 범위 <span aria-hidden="true">+</span></summary><div><p>기술 설명은 CodeBlue_Rush의 현재 로컬 C# 소스를 확인해 작성했습니다. GitHub 링크는 해당 경로의 코드를 확인하기 위한 링크입니다.</p><p>저장소에는 신호·차량 충돌·미션 결과 관련 Editor 테스트가 있습니다. 이번 포트폴리오 개편에서는 게임 테스트를 새로 실행하지 않았으며, 성능 수치나 전체 미션의 플레이 검증 결과를 주장하지 않습니다.</p><p>상단 이미지는 프로젝트 소개용 키 비주얼입니다. 실제 게임 화면은 ‘IN-GAME CAPTURE’로, 기술 설명용 도식은 개념도로 구분했습니다.</p></div></details></section>
-
-<section class="play-section shell" id="play" aria-labelledby="play-title"><div class="play-main"><p class="eyebrow">TAKE THE WHEEL</p><h2 id="play-title">다음 출동을<br>직접 경험해 보세요.</h2><p>브라우저에서 실행하는 CodeBlue Rush.</p><div class="play-actions"><a class="button primary" href="https://codeblue-rush.hyunu0703.workers.dev/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6z"/></svg>WebGL 데모 플레이</a><a class="button outline" href="https://github.com/hyunu0703/CodeBlue_Rush" target="_blank" rel="noopener noreferrer">GitHub 소스 코드</a></div><span class="play-note">별도 설치 없음 · 새 탭에서 열림</span></div><div class="controls"><h3>KEYBOARD CONTROLS</h3><dl><div><dt><kbd>W</kbd></dt><dd>가속</dd></div><div><dt><kbd>A</kbd><kbd>D</kbd></dt><dd>조향</dd></div><div><dt><kbd>Space</kbd></dt><dd>제동</dd></div><div><dt><kbd>E</kbd></dt><dd>정지 후 전진·후진 전환</dd></div></dl><p>PC에서는 키보드로 조작합니다.<br>모바일용 입력 UI와 실제 빌드의 지원 범위는 다를 수 있습니다.</p></div></section>
-</main><footer class="footer wrap"><div><a class="footer-name" href="https://github.com/hyunu0703" target="_blank" rel="noopener noreferrer">이현우<span>Game Developer</span></a><p>게임의 경험을, 동작하는 시스템으로.</p></div><div class="footer-links"><a href="https://github.com/hyunu0703" target="_blank" rel="noopener noreferrer">GitHub 프로필</a><a href="#overview">맨 위로</a></div><span class="footer-caption">CODEBLUE RUSH · PROJECT PORTFOLIO</span></footer>
-</body></html>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span class="brand">CodeBlue Rush</span>
+      <a href="#overview">맨 위로 <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>
